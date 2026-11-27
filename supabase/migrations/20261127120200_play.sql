@@ -2,8 +2,9 @@
 -- Spec: docs/specs/2026-11-27-wunderlost-phase-1-design.md, section 8.5.
 
 -- What the player sees after a question: picks with results, score and the full answer.
+-- search_path puts pg_temp last, so a temporary object cannot replace a built-in type.
 create function private.reveal(p_play private.plays) returns jsonb
-language sql stable set search_path = ''
+language sql stable set search_path = pg_catalog, pg_temp
 as $$
 	select jsonb_build_object(
 		'question', p_play.question,
@@ -27,7 +28,7 @@ as $$
 $$;
 
 create function public.get_puzzle(p_date date default null) returns jsonb
-language plpgsql stable security definer set search_path = ''
+language plpgsql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
 	v_today date := (now() at time zone 'utc')::date;
@@ -66,7 +67,7 @@ end;
 $$;
 
 create function public.submit_picks(p_date date, p_question smallint, p_picks text[]) returns jsonb
-language plpgsql volatile security definer set search_path = ''
+language plpgsql volatile security definer set search_path = pg_catalog, pg_temp
 as $$
 declare
 	v_user uuid := auth.uid();
@@ -88,7 +89,7 @@ begin
 	if p_question is null or p_question not between 1 and 3 then
 		raise exception 'bad_question';
 	end if;
-	if p_picks is null
+	if p_picks is null or array_ndims(p_picks) <> 1
 		or cardinality(p_picks) not between 1 and 4
 		or (select count(distinct c) from unnest(p_picks) as c) <> cardinality(p_picks)
 		or exists (
@@ -99,7 +100,11 @@ begin
 		raise exception 'bad_picks';
 	end if;
 
-	select q.answers into v_answers from private.questions q where q.id = v_puzzle.question_ids[p_question];
+	select q.answers into v_answers from private.questions q
+	where q.id = v_puzzle.question_ids[p_question] and q.status = 'approved';
+	if v_answers is null then
+		raise exception 'bad_question';
+	end if;
 	select array_agg(t.code = any (v_answers) order by t.i) into v_results
 	from unnest(p_picks) with ordinality as t (code, i);
 

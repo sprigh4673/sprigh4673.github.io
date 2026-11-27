@@ -3,7 +3,7 @@
 
 -- Spec section 4.1: n picks, w wrong. 0 means the 4th-pick gamble is lost.
 create function private.multiplier(n integer, w integer) returns integer
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$
 	select case
 		when n = 4 and w = 0 then 3
@@ -15,7 +15,7 @@ $$;
 
 -- The +100s are multiplied. The -50s are never multiplied.
 create function private.score(n integer, w integer) returns integer
-language sql immutable set search_path = ''
+language sql immutable set search_path = pg_catalog, pg_temp
 as $$
 	select private.multiplier(n, w) * 100 * (n - w) - 50 * w
 $$;

@@ -1,7 +1,7 @@
 -- Spec section 8.4: private tables are closed to players, and countries are read-only.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(8);
+select plan(12);
 
 set local role anon;
 set local request.jwt.claims to '{"role": "anon"}';
@@ -19,6 +19,17 @@ select throws_ok(
 	$$insert into public.countries (code, name) values ('XXX', 'Nowhere')$$, '42501', null,
 	'a player cannot add countries'
 );
+
+reset role;
+select table_privs_are('public', 'countries', 'anon', array['SELECT'], 'anon can only read countries');
+select table_privs_are('public', 'countries', 'authenticated', array['SELECT'], 'players can only read countries');
+
+-- A temporary type with the name of a built-in type must not run inside the game functions.
+set local role authenticated;
+create function pg_temp.trap(d pg_catalog.date) returns boolean language plpgsql as $$ begin raise exception 'shadowed'; end $$;
+create domain pg_temp.date as pg_catalog.date check (pg_temp.trap(value));
+select lives_ok('select public.get_puzzle()', 'a temporary type cannot take over get_puzzle');
+select lives_ok('select public.get_my_stats()', 'a temporary type cannot take over get_my_stats');
 
 select * from finish();
 rollback;

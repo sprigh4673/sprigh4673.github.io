@@ -2,7 +2,7 @@
 -- Spec: docs/specs/2026-11-27-wunderlost-phase-1-design.md, section 8.5.
 
 create function public.get_my_stats() returns jsonb
-language sql stable security definer set search_path = ''
+language sql stable security definer set search_path = pg_catalog, pg_temp
 as $$
 	with finished as (
 		select p.date from private.plays p

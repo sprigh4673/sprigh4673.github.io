@@ -13,7 +13,7 @@ create table public.countries (
 alter table public.countries enable row level security;
 create policy "Anyone can read countries" on public.countries
 	for select to anon, authenticated using (true);
-revoke insert, update, delete, truncate on public.countries from anon, authenticated;
+revoke all on public.countries from anon, authenticated;
 grant select on public.countries to anon, authenticated;
 
 create table private.questions (
@@ -47,3 +47,5 @@ create table private.plays (
 	primary key (user_id, date, question)
 );
 alter table private.plays enable row level security;
+-- The upload and later leaderboards look up plays by date.
+create index plays_date_idx on private.plays (date);

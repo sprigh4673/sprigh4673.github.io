@@ -1,7 +1,7 @@
 -- Spec section 8.5: submit_picks. Each error, the results, the score and one submission per question.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(24);
 
 -- Fixture: start from empty game tables, then add 3 questions and today's puzzle (#5).
 delete from private.plays;
@@ -18,6 +18,11 @@ insert into private.puzzles (date, number, question_ids)
 values ((now() at time zone 'utc')::date, 5, array['q1', 'q2', 'q3']);
 insert into auth.users (id) values
 	('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
+
+-- Puzzles for yesterday and tomorrow, so that only the date rule can close them.
+insert into private.puzzles (date, number, question_ids) values
+	((now() at time zone 'utc')::date - 1, 4, array['q1', 'q2', 'q3']),
+	((now() at time zone 'utc')::date + 1, 6, array['q1', 'q2', 'q3']);
 
 set local role anon;
 set local request.jwt.claims to '{"role": "anon"}';
@@ -51,6 +56,10 @@ select throws_ok(
 	'P0001', 'bad_question', 'question 4 raises bad_question'
 );
 select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, null, array['FRA'])$$,
+	'P0001', 'bad_question', 'a null question raises bad_question'
+);
+select throws_ok(
 	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array[]::text[])$$,
 	'P0001', 'bad_picks', 'no picks raises bad_picks'
 );
@@ -70,6 +79,10 @@ select throws_ok(
 select throws_ok(
 	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA', 'XXX'])$$,
 	'P0001', 'bad_picks', 'an unknown code raises bad_picks'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array[['FRA', 'DEU'], ['ITA', 'ESP']])$$,
+	'P0001', 'bad_picks', 'picks in 2 dimensions raise bad_picks'
 );
 
 select is(
@@ -105,6 +118,22 @@ set local request.jwt.claims to '{"sub": "22222222-2222-2222-2222-222222222222",
 select lives_ok(
 	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['ITA'])$$,
 	'another player can submit the same question'
+);
+
+reset role;
+update private.questions set status = 'draft' where id = 'q3';
+set local role authenticated;
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 3::smallint, array['FRA'])$$,
+	'P0001', 'bad_question', 'a question that is not approved raises bad_question'
+);
+
+reset role;
+delete from private.questions where id = 'q2';
+set local role authenticated;
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 2::smallint, array['FRA'])$$,
+	'P0001', 'bad_question', 'a missing question raises bad_question'
 );
 
 reset role;
