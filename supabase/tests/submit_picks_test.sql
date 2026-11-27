@@ -1,0 +1,129 @@
+-- Spec section 8.5: submit_picks. Each error, the results, the score and one submission per question.
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(20);
+
+-- Fixture: start from empty game tables, then add 3 questions and today's puzzle (#5).
+delete from private.plays;
+delete from private.puzzles;
+delete from private.questions;
+insert into public.countries (code, name) values
+	('FRA', 'France'), ('DEU', 'Germany'), ('ITA', 'Italy'), ('ESP', 'Spain'), ('GBR', 'United Kingdom')
+on conflict do nothing;
+insert into private.questions (id, category, difficulty, prompt, answers, note, source, as_of, status) values
+	('q1', 'food', 1, 'Pick q1', array['FRA', 'DEU', 'ITA', 'ESP'], 'Note 1', 'https://example.org/1', '2026-11-27', 'approved'),
+	('q2', 'animals', 2, 'Pick q2', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/2', null, 'approved'),
+	('q3', 'sports', 3, 'Pick q3', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/3', null, 'approved');
+insert into private.puzzles (date, number, question_ids)
+values ((now() at time zone 'utc')::date, 5, array['q1', 'q2', 'q3']);
+insert into auth.users (id) values
+	('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
+
+set local role anon;
+set local request.jwt.claims to '{"role": "anon"}';
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA'])$$, '42501', null,
+	'anon cannot call submit_picks'
+);
+
+set local role authenticated;
+set local request.jwt.claims to '{"role": "authenticated"}';
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA'])$$,
+	'P0001', 'not_signed_in', 'no player id raises not_signed_in'
+);
+
+set local request.jwt.claims to '{"sub": "11111111-1111-1111-1111-111111111111", "role": "authenticated"}';
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date - 1, 1::smallint, array['FRA'])$$,
+	'P0001', 'puzzle_closed', 'yesterday raises puzzle_closed'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date + 1, 1::smallint, array['FRA'])$$,
+	'P0001', 'puzzle_closed', 'tomorrow raises puzzle_closed'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 0::smallint, array['FRA'])$$,
+	'P0001', 'bad_question', 'question 0 raises bad_question'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 4::smallint, array['FRA'])$$,
+	'P0001', 'bad_question', 'question 4 raises bad_question'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array[]::text[])$$,
+	'P0001', 'bad_picks', 'no picks raises bad_picks'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, null)$$,
+	'P0001', 'bad_picks', 'null picks raises bad_picks'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint,
+		array['FRA', 'DEU', 'ITA', 'ESP', 'GBR'])$$,
+	'P0001', 'bad_picks', '5 picks raises bad_picks'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA', 'FRA'])$$,
+	'P0001', 'bad_picks', 'a country twice raises bad_picks'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA', 'XXX'])$$,
+	'P0001', 'bad_picks', 'an unknown code raises bad_picks'
+);
+
+select is(
+	public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA', 'DEU', 'GBR']),
+	jsonb_build_object(
+		'question', 1,
+		'picks', '[{"code": "FRA", "correct": true}, {"code": "DEU", "correct": true}, {"code": "GBR", "correct": false}]'::jsonb,
+		'multiplier', 1,
+		'score', 150,
+		'answers', '["FRA", "DEU", "ITA", "ESP"]'::jsonb,
+		'note', 'Note 1',
+		'source', 'https://example.org/1',
+		'asOf', '2026-11-27'
+	),
+	'the reveal has each pick with its result, the score and the full answer'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['FRA'])$$,
+	'P0001', 'already_submitted', 'a second submission raises already_submitted'
+);
+select is(
+	public.submit_picks((now() at time zone 'utc')::date, 2::smallint, array['FRA', 'DEU', 'ITA', 'ESP']) - 'answers' - 'note' - 'source' - 'asOf' - 'picks',
+	'{"question": 2, "multiplier": 3, "score": 1200}'::jsonb,
+	'4 right picks give x3'
+);
+select is(
+	public.submit_picks((now() at time zone 'utc')::date, 3::smallint, array['FRA', 'DEU', 'ITA', 'GBR']) - 'answers' - 'note' - 'source' - 'asOf' - 'picks',
+	'{"question": 3, "multiplier": 0, "score": -50}'::jsonb,
+	'4 picks with 1 wrong lose the gamble'
+);
+
+set local request.jwt.claims to '{"sub": "22222222-2222-2222-2222-222222222222", "role": "authenticated"}';
+select lives_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 1::smallint, array['ITA'])$$,
+	'another player can submit the same question'
+);
+
+reset role;
+select is(
+	(select count(*)::integer from private.plays
+	where user_id = '11111111-1111-1111-1111-111111111111' and question = 1),
+	1, 'the first player has one play for question 1'
+);
+select is(
+	(select results from private.plays
+	where user_id = '11111111-1111-1111-1111-111111111111' and question = 1),
+	array[true, true, false], 'the play keeps the result of each pick'
+);
+select is(
+	(select array_agg(score order by question) from private.plays
+	where user_id = '11111111-1111-1111-1111-111111111111'),
+	array[150, 1200, -50], 'the plays keep the scores'
+);
+select is((select count(*)::integer from private.plays), 4, 'there are 4 plays in total');
+
+select * from finish();
+rollback;
