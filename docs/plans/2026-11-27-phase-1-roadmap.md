@@ -31,3 +31,37 @@ Each plan gets its detailed file just before its work starts. Then it can use wh
 2. Each puzzle day has exactly one question of difficulty 1, 2 and 3, in that order. This is how the schedule applies "in order of difficulty" (spec section 7). Approve a balance of difficulties.
 3. When `content/schedule.json` is empty, the schedule starts today. Plan 6 resets the file and makes the schedule on launch day.
 4. `content:check` also rejects a missing `id` and a `status` that is not `draft` or `approved` (spec section 6.2).
+
+## Notes for later plans
+
+These notes come from the reviews of Plan 1.
+
+### Plan 2: Database
+
+1. Before the upload, make sure that each question id in `content/schedule.json` exists and is approved, and that no date is in the schedule twice.
+2. `asOf` and `note` can be empty. The database columns must accept this.
+3. Never change a puzzle day that has plays.
+4. Add `.env.example` with placeholder values only.
+5. `check.js` and `make-schedule.js` both load and validate the content. The upload script will do this too, so move these steps into one shared function.
+6. When `content/schedule.json` has bad JSON, the error must name the file.
+
+### Plan 3: Map data
+
+1. Put the map script tests in the same Vitest project as the content tests (`scripts/**/*.test.js`).
+
+### Plan 4: Game UI
+
+1. Replace the template home page, the template favicon and the empty `src/lib/index.ts`.
+2. Keep the category ids and their labels in one place for the UI and the scripts.
+3. After a playtest, think about a word-start rank in search, and about "st" and "saint".
+
+### Plan 5: Content
+
+1. Write drafts with a balance of difficulty 1, 2 and 3 in each category.
+2. When the counts are not balanced, the schedule can leave some approved questions unused. These questions go into later days.
+
+### Plan 6: Publishing
+
+1. Publish with `actions/deploy-pages`. Then `.nojekyll` is not necessary.
+2. `/play/` with a trailing slash goes to the `404.html` fallback, and the page still works. GitHub Pages sends HTTP status 404 for the fallback page. Check this on the live site.
+3. On launch day, reset `content/schedule.json` to `[]` and make the schedule again.
