@@ -16,7 +16,8 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
-		"content:check": "node scripts/content/check.js"
+		"content:check": "node scripts/content/check.js",
+		"content:schedule": "node scripts/content/make-schedule.js"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.1",
