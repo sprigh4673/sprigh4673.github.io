@@ -17,7 +17,8 @@ export function validateQuestions(questions, countryCodes) {
 	const ids = new Set();
 	const prompts = new Set();
 	for (const q of questions) {
-		const fail = (/** @type {string} */ message) => errors.push(`${q.id}: ${message}`);
+		const name = q.id || '(no id)';
+		const fail = (/** @type {string} */ message) => errors.push(`${name}: ${message}`);
 		if (!q.id) fail('id is missing');
 		else if (ids.has(q.id)) fail('id is not unique');
 		ids.add(q.id);
@@ -28,8 +29,12 @@ export function validateQuestions(questions, countryCodes) {
 		if (!CATEGORIES.includes(q.category)) fail(`category ${q.category} is not valid`);
 		if (![1, 2, 3].includes(q.difficulty)) fail('difficulty must be 1, 2 or 3');
 		if (!['draft', 'approved'].includes(q.status)) fail('status must be draft or approved');
-		if (!/^https?:\/\/\S+$/.test(q.source ?? '')) fail('source is missing');
-		const answers = q.answers ?? [];
+		if (!/^https?:\/\/\S+$/.test(q.source ?? '')) fail('source must be an http or https link');
+		if (!Array.isArray(q.answers)) {
+			fail('answers must be a list');
+			continue;
+		}
+		const answers = q.answers;
 		if (answers.length < 4 || answers.length > 20) fail(`needs 4 to 20 answers, has ${answers.length}`);
 		const seen = new Set();
 		for (const code of answers) {

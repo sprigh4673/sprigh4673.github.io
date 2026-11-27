@@ -46,14 +46,17 @@ describe('validateQuestions', () => {
 		).toEqual(['food-test: answer FRA appears twice']);
 	});
 
-	it('rejects a missing source', () => {
+	it('rejects a source that is missing or not an http or https link', () => {
 		expect(validateQuestions([question({ source: '' })], codes)).toEqual([
-			'food-test: source is missing'
+			'food-test: source must be an http or https link'
+		]);
+		expect(validateQuestions([question({ source: 'example.org' })], codes)).toEqual([
+			'food-test: source must be an http or https link'
 		]);
 	});
 
 	it('rejects a missing id, and an id or a prompt that is not unique', () => {
-		expect(validateQuestions([question({ id: '' })], codes)).toEqual([': id is missing']);
+		expect(validateQuestions([question({ id: '' })], codes)).toEqual(['(no id): id is missing']);
 		const first = question({ id: 'food-a', prompt: 'Same prompt' });
 		expect(validateQuestions([first, question({ id: 'food-a', prompt: 'Other' })], codes)).toEqual([
 			'food-a: id is not unique'
@@ -70,11 +73,26 @@ describe('validateQuestions', () => {
 		expect(validateQuestions([question({ difficulty: 4 })], codes)).toEqual([
 			'food-test: difficulty must be 1, 2 or 3'
 		]);
+		expect(validateQuestions([question({ difficulty: '1' })], codes)).toEqual([
+			'food-test: difficulty must be 1, 2 or 3'
+		]);
 	});
 
 	it('rejects a status that is not draft or approved', () => {
 		expect(validateQuestions([question({ status: 'aproved' })], codes)).toEqual([
 			'food-test: status must be draft or approved'
+		]);
+	});
+
+	it('rejects a missing prompt', () => {
+		expect(validateQuestions([question({ prompt: ' ' })], codes)).toEqual([
+			'food-test: prompt is missing'
+		]);
+	});
+
+	it('rejects answers that are not a list', () => {
+		expect(validateQuestions([question({ answers: 'FRA' })], codes)).toEqual([
+			'food-test: answers must be a list'
 		]);
 	});
 });

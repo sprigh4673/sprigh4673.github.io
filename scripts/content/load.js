@@ -2,17 +2,34 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
+ * Reads and parses a JSON file. An error names the file.
+ * @param {string} path
+ */
+function readJson(path) {
+	try {
+		return JSON.parse(readFileSync(path, 'utf8'));
+	} catch (error) {
+		throw new Error(`${path}: ${error instanceof Error ? error.message : String(error)}`);
+	}
+}
+
+/**
  * Reads content/countries.json and every file in content/questions/.
  * @param {string} dir The content folder.
  */
 export function loadContent(dir) {
 	/** @type {{ code: string, name: string, aliases: string[] }[]} */
-	const countries = JSON.parse(readFileSync(join(dir, 'countries.json'), 'utf8'));
+	const countries = readJson(join(dir, 'countries.json'));
 	const questionDir = join(dir, 'questions');
 	const files = existsSync(questionDir)
 		? readdirSync(questionDir).filter((f) => f.endsWith('.json')).sort()
 		: [];
 	/** @type {import('./validate.js').Question[]} */
-	const questions = files.flatMap((f) => JSON.parse(readFileSync(join(questionDir, f), 'utf8')));
+	const questions = files.flatMap((f) => {
+		const path = join(questionDir, f);
+		const list = readJson(path);
+		if (!Array.isArray(list)) throw new Error(`${path}: must be a list of questions`);
+		return list;
+	});
 	return { countries, questions };
 }
