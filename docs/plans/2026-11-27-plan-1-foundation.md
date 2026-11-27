@@ -1251,7 +1251,7 @@ git commit -m "feat: add the puzzle schedule" -m "Co-Authored-By: Claude Opus 5.
 npm test
 ```
 
-Expected: `Test Files  4 passed (4)` and `Tests  29 passed (29)`.
+Expected: `Test Files  5 passed (5)` and `Tests  33 passed (33)`.
 
 ```bash
 npm run check
@@ -1278,3 +1278,13 @@ git status --short
 ```
 
 Expected: no output. `node_modules/`, `.svelte-kit/` and `build/` are in `.gitignore`.
+
+## Changes after review
+
+The code reviews during execution changed some files after the task text above. The files in the repo are the reference.
+
+| Commit | Change |
+|---|---|
+| `1e64af1` | Task 2: the country test requires real alpha-3 codes and unique labels without accents. |
+| `3fcc56e` | Task 3: the search test also checks "korea" and "congo". |
+| `24a5770` | Task 4: `load.js` names a file with bad JSON and requires each question file to be a list. `validate.js` rejects `answers` that is not a list, prints `(no id)` for a missing id, and says "source must be an http or https link". New tests: missing prompt, bad source, text difficulty, non-list answers, and 2 tests in `load.test.js`. |
