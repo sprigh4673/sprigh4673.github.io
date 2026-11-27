@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { feature, merge } from 'topojson-client';
 import { presimplify, simplify, sphericalTriangleArea } from 'topojson-simplify';
 import { geoContains, geoNaturalEarth1, geoPath } from 'd3-geo';
@@ -113,4 +114,12 @@ export function drawMap(features, countries) {
 	}
 	const height = Math.ceil(path.bounds(collection)[1][1]);
 	return { width: WIDTH, height, shapes };
+}
+
+/** Builds the content of static/map/world.json from world-atlas and content/countries.json. */
+export function buildWorld() {
+	const topology = JSON.parse(readFileSync('node_modules/world-atlas/countries-50m.json', 'utf8'));
+	/** @type {{ code: string }[]} */
+	const countries = JSON.parse(readFileSync('content/countries.json', 'utf8'));
+	return drawMap(toFeatures(topology, new Set(countries.map((c) => c.code))), countries);
 }

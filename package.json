@@ -19,7 +19,8 @@
 		"test:db": "supabase test db && vitest run --project db",
 		"content:check": "node scripts/content/check.js",
 		"content:schedule": "node scripts/content/make-schedule.js",
-		"content:upload": "node --env-file-if-exists=.env scripts/content/upload-content.js"
+		"content:upload": "node --env-file-if-exists=.env scripts/content/upload-content.js",
+		"map:build": "node scripts/map/build-map.js"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.1",
