@@ -1,0 +1,112 @@
+[
+	{
+		"id": "landmarks-new-seven-wonders",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with a winner of the New 7 Wonders of the World (2007)",
+		"answers": ["CHN","JOR","BRA","PER","MEX","ITA","IND"],
+		"note": "The 7 winners were announced in 2007: the Great Wall (China), Petra (Jordan), Christ the Redeemer (Brazil), Machu Picchu (Peru), Chichen Itza (Mexico), the Colosseum (Italy) and the Taj Mahal (India). The Giza pyramids in Egypt had an honorary status and were not a winner. Egypt does not count.",
+		"source": "https://en.wikipedia.org/wiki/New7Wonders_of_the_World",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-ten-tallest-buildings",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with a building among the 10 tallest in the world",
+		"answers": ["ARE","MYS","CHN","SAU","KOR","USA"],
+		"note": "The list uses completed buildings at their architectural height, as in the Wikipedia list of tallest buildings for 2026. Ranks 1 to 10 are Burj Khalifa, Merdeka 118, Shanghai Tower, Makkah Royal Clock Tower, Ping An Finance Centre, Lotte World Tower, One World Trade Center, Guangzhou CTF, Tianjin CTF and CITIC Tower (527.7 m). Taipei 101 (508 m) is 11th, so Taiwan does not count. There is no tie at the cut-off. Jeddah Tower is not complete.",
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-soviet-republics",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that were republics of the Soviet Union",
+		"answers": ["ARM","AZE","BLR","EST","GEO","KAZ","KGZ","LVA","LTU","MDA","RUS","TJK","TKM","UKR","UZB"],
+		"note": "The USSR had 15 union republics when it ended in 1991. Each one is now an independent country. Russia is the successor of the USSR and also counts as one of the 15 republics.",
+		"source": "https://en.wikipedia.org/wiki/Republics_of_the_Soviet_Union",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-yugoslav-republics",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that were republics of Socialist Yugoslavia",
+		"answers": ["SVN","HRV","BIH","SRB","MNE","MKD"],
+		"note": "Socialist Federal Republic of Yugoslavia had 6 republics. Kosovo was an autonomous province inside the Republic of Serbia, not a republic, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Socialist_Federal_Republic_of_Yugoslavia",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-maya-civilization",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that have ancient Maya cities inside their borders",
+		"answers": ["MEX","GTM","BLZ","HND","SLV"],
+		"note": "The ancient Maya area covers south-east Mexico, all of Guatemala and Belize, and the west of Honduras and El Salvador. Examples are Chichen Itza (Mexico), Tikal (Guatemala), Caracol (Belize), Copan (Honduras) and Tazumal (El Salvador).",
+		"source": "https://en.wikipedia.org/wiki/Maya_civilization",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-great-spa-towns",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a town in the Great Spa Towns of Europe World Heritage Site",
+		"answers": ["AUT","BEL","CZE","FRA","DEU","ITA","GBR"],
+		"note": "UNESCO listed 11 spa towns in 7 countries in 2021: Baden bei Wien (Austria), Spa (Belgium), 3 towns in Czechia, Vichy (France), 3 towns in Germany, Montecatini Terme (Italy) and Bath (United Kingdom).",
+		"source": "https://en.wikipedia.org/wiki/Great_Spa_Towns_of_Europe",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-qhapaq-nan",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that share the Qhapaq Nan Inca road World Heritage Site",
+		"answers": ["ARG","BOL","CHL","COL","ECU","PER"],
+		"note": "UNESCO listed the Qhapaq Nan (Andean Road System) in 2014. Six countries share the listing. These countries are the 6 parts of the road that crossed the Inca Empire.",
+		"source": "https://en.wikipedia.org/wiki/Qhapaq_%C3%91an",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-struve-geodetic-arc",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a point of the Struve Geodetic Arc World Heritage Site",
+		"answers": ["NOR","SWE","FIN","RUS","EST","LVA","LTU","BLR","MDA","UKR"],
+		"note": "UNESCO listed the Struve Geodetic Arc in 2005. It is a chain of 34 survey points from Norway to the Black Sea. The points are in 10 countries. Russia is one of them, and the status of the points in Ukraine does not change the country.",
+		"source": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-le-corbusier-sites",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a building in the Le Corbusier World Heritage Site",
+		"answers": ["FRA","CHE","BEL","DEU","ARG","IND","JPN"],
+		"note": "UNESCO listed 17 works of Le Corbusier in 2016. The works are in 7 countries: France (10), Switzerland (2), and Belgium, Germany, Argentina, India and Japan (1 each).",
+		"source": "https://en.wikipedia.org/wiki/The_Architectural_Work_of_Le_Corbusier",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-longest-suspension-bridges",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a bridge among the 10 longest suspension bridge spans",
+		"answers": ["TUR","JPN","CHN","DNK"],
+		"note": "The list uses completed suspension bridges ranked by main span, as in the Wikipedia list (data of October 2025). Ranks 1 to 10 are in Turkey (1915 Canakkale, Osman Gazi), Japan (Akashi Kaikyo), China (6 bridges) and Denmark (Great Belt, 8th). South Korea (Yi Sun-sin, 11th) does not count. Bridges that are under construction do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	}
+]

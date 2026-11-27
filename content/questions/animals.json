@@ -1,0 +1,193 @@
+[
+	{
+		"id": "animals-polar-bear-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild polar bears live",
+		"answers": [
+			"CAN",
+			"USA",
+			"RUS",
+			"NOR",
+			"DNK"
+		],
+		"note": "Wild polar bears live in five range states. The United States population is in Alaska. Norway's is on Svalbard. Denmark's is in Greenland, and Greenland counts as Denmark. Russia and Canada complete the list. Other Arctic countries (Iceland, Sweden, Finland) have no resident population.",
+		"source": "https://pbsg.npolar.no/en/status/status-table.html",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-cattle-numbers",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries in the top 7 for number of cattle",
+		"answers": [
+			"BRA",
+			"IND",
+			"USA",
+			"ETH",
+			"CHN",
+			"PAK",
+			"ARG"
+		],
+		"note": "Cattle, FAOSTAT stock data for 2024. Ranks 1 to 7: Brazil, India, the United States, Ethiopia, China, Pakistan, Argentina. Chad is 8th, with 39.6 million head against 52.8 million for Argentina. China means mainland China (FAOSTAT adds Taiwan, Hong Kong and Macao in its China total, which does not change the rank).",
+		"source": "https://www.fao.org/faostat/en/data/QCL",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-pig-numbers",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries in the top 4 for number of pigs",
+		"answers": [
+			"CHN",
+			"USA",
+			"BRA",
+			"ESP"
+		],
+		"note": "Pigs (Swine / pigs), FAOSTAT stock data for 2024. Ranks 1 to 4: China, the United States, Brazil, Spain. Russia is 5th, with 29.0 million head against 34.6 million for Spain.",
+		"source": "https://www.fao.org/faostat/en/data/QCL",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-asian-elephant-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild Asian elephants live",
+		"answers": [
+			"BGD",
+			"BTN",
+			"KHM",
+			"CHN",
+			"IND",
+			"IDN",
+			"LAO",
+			"MYS",
+			"MMR",
+			"NPL",
+			"LKA",
+			"THA",
+			"VNM"
+		],
+		"note": "Asian elephants live wild in 13 range states. China has them only in southern Yunnan. Indonesia has them on Sumatra and Kalimantan, and Malaysia on the peninsula and in Sabah. Populations in Bangladesh, Cambodia, Laos and Viet Nam are small, but they still count. African elephants do not count.",
+		"source": "https://www.worldwildlife.org/species/asian-elephant",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-snow-leopard-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild snow leopards live",
+		"answers": [
+			"AFG",
+			"BTN",
+			"CHN",
+			"IND",
+			"KAZ",
+			"KGZ",
+			"MNG",
+			"NPL",
+			"PAK",
+			"RUS",
+			"TJK",
+			"UZB"
+		],
+		"note": "The snow leopard has 12 range countries, as named by the Global Snow Leopard and Ecosystem Protection Programme (GSLEP): Afghanistan, Bhutan, China, India, Kazakhstan, Kyrgyzstan, Mongolia, Nepal, Pakistan, Russia, Tajikistan, Uzbekistan. Myanmar is not in the GSLEP list.",
+		"source": "https://globalsnowleopard.org/what-is-gslep/gslep-structure/range-countries/",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-horse-numbers",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries in the top 5 for number of horses",
+		"answers": [
+			"MEX",
+			"USA",
+			"BRA",
+			"MNG",
+			"KAZ"
+		],
+		"note": "Horses, FAOSTAT stock data for 2024. Ranks 1 to 5: Mexico, the United States, Brazil, Mongolia, Kazakhstan. China is 6th, with 3.5 million head against 4.4 million for Kazakhstan.",
+		"source": "https://www.fao.org/faostat/en/data/QCL",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-sheep-numbers",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries in the top 5 for number of sheep",
+		"answers": [
+			"CHN",
+			"IND",
+			"AUS",
+			"IRN",
+			"NGA"
+		],
+		"note": "Sheep, FAOSTAT stock data for 2024. Ranks 1 to 5: China, India, Australia, Iran, Nigeria. Chad is 6th, with 45.2 million head against 52.1 million for Nigeria. The Iran and Nigeria numbers are close (53.8 and 52.1 million), but both are in the top 5. China means mainland China.",
+		"source": "https://www.fao.org/faostat/en/data/QCL",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-red-panda-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild red pandas live",
+		"answers": [
+			"BTN",
+			"CHN",
+			"IND",
+			"MMR",
+			"NPL"
+		],
+		"note": "The red panda lives wild in five countries: Bhutan, China (Sichuan, Yunnan and Tibet), India (Sikkim, West Bengal, Arunachal Pradesh and Meghalaya), Myanmar and Nepal. Some older sources list Laos, but there is no confirmed record there. The giant panda is a different animal and lives only in China.",
+		"source": "https://www.iucnredlist.org/search?query=Ailurus%20fulgens",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-gorilla-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild gorillas live",
+		"answers": [
+			"AGO",
+			"CMR",
+			"CAF",
+			"COG",
+			"COD",
+			"GNQ",
+			"GAB",
+			"NGA",
+			"RWA",
+			"UGA"
+		],
+		"note": "Counts the western gorilla (western lowland and Cross River) and the eastern gorilla (mountain and Grauer's). Western: Angola (Cabinda), Cameroon, Central African Republic, Republic of the Congo, Equatorial Guinea, Gabon, Nigeria. Eastern: DR Congo, Rwanda, Uganda. DR Congo also counts for its small western lowland population. Check Angola against the IUCN range before approval.",
+		"source": "https://www.iucnredlist.org/search?query=gorilla",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-camel-numbers",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries in the top 5 for number of camels",
+		"answers": [
+			"TCD",
+			"SOM",
+			"SDN",
+			"KEN",
+			"SAU"
+		],
+		"note": "Camels (dromedary and Bactrian together), FAOSTAT stock data for 2024. Ranks 1 to 5: Chad, Somalia, Sudan, Kenya, Saudi Arabia. Niger is 6th, with 1.96 million head against 2.44 million for Saudi Arabia. Many of the numbers are FAO estimates, as the countries do not count camels each year.",
+		"source": "https://www.fao.org/faostat/en/data/QCL",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	}
+]
