@@ -3,7 +3,7 @@
 		"id": "culture-nordic-cross-flags",
 		"category": "culture",
 		"difficulty": 1,
-		"prompt": "Pick countries whose flag has a Nordic cross",
+		"prompt": "Pick countries whose flag has a Nordic cross (an off-centre cross)",
 		"answers": [
 			"DNK",
 			"SWE",
@@ -76,7 +76,7 @@
 	{
 		"id": "culture-german-official",
 		"category": "culture",
-		"difficulty": 2,
+		"difficulty": 1,
 		"prompt": "Pick countries where German is an official language",
 		"answers": [
 			"DEU",
@@ -152,59 +152,6 @@
 		],
 		"note": "The list has 8 West African states (West African CFA franc, BCEAO) and 6 Central African states (Central African CFA franc, BEAC). Comoros, Burundi, Rwanda, Djibouti, Guinea, the DR Congo, Switzerland and Liechtenstein use other francs. They do not count. Guinea left the CFA franc in 1960 and Mauritania left in 1973.",
 		"source": "https://en.wikipedia.org/wiki/CFA_franc",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "culture-dinar-currencies",
-		"category": "culture",
-		"difficulty": 3,
-		"prompt": "Pick countries whose national currency is called the dinar or the denar",
-		"answers": [
-			"DZA",
-			"BHR",
-			"IRQ",
-			"JOR",
-			"KWT",
-			"LBY",
-			"SRB",
-			"TUN",
-			"MKD"
-		],
-		"note": "The national currency in use now must be called the dinar, or the denar in North Macedonia. Both names come from the Roman denarius. The Arab Accounting Dinar is not a national currency. Sudan, Yemen and Bosnia and Herzegovina used a dinar in the past, and use other currencies now. Kosovo uses the euro.",
-		"source": "https://en.wikipedia.org/wiki/Dinar",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "culture-oscar-international-feature",
-		"category": "culture",
-		"difficulty": 3,
-		"prompt": "Pick countries that won Best International Feature at the 2001 to 2026 Oscars",
-		"answers": [
-			"TWN",
-			"BIH",
-			"DEU",
-			"CAN",
-			"ESP",
-			"ZAF",
-			"AUT",
-			"JPN",
-			"ARG",
-			"DNK",
-			"IRN",
-			"ITA",
-			"POL",
-			"HUN",
-			"CHL",
-			"MEX",
-			"KOR",
-			"GBR",
-			"BRA",
-			"NOR"
-		],
-		"note": "The list counts the 26 winners from the 73rd ceremony (2001) to the 98th ceremony (March 2026). The category was called Best Foreign Language Film until 2019. The Academy gives the award to the country that submitted the film. Crouching Tiger, Hidden Dragon counts as Taiwan, No Man's Land as Bosnia and Herzegovina, Amour as Austria and The Zone of Interest as the United Kingdom. Germany, Austria, Denmark, Iran and Japan won more than once and count once. The 99th ceremony is in 2027.",
-		"source": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_International_Feature_Film",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	}

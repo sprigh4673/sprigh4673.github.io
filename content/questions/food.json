@@ -3,7 +3,7 @@
 		"id": "food-rice-producers",
 		"category": "food",
 		"difficulty": 1,
-		"prompt": "Pick countries in the top 8 rice producers",
+		"prompt": "Pick countries in the top 8 rice producers (2024)",
 		"answers": [
 			"IND",
 			"CHN",
@@ -14,7 +14,7 @@
 			"MMR",
 			"PHL"
 		],
-		"note": "Paddy rice, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: India, China, Bangladesh, Indonesia, Viet Nam, Thailand, Myanmar, the Philippines. Pakistan is 9th, with 14.6 million tonnes against 19.1 million for the Philippines. China means mainland China; FAOSTAT also reports Taiwan inside its China total, but Taiwan is not near the cut-off.",
+		"note": "Paddy rice, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: India, China, Bangladesh, Indonesia, Viet Nam, Thailand, Myanmar, the Philippines. Pakistan is 9th, with 14.6 million tonnes against 19.1 million for the Philippines. China means mainland China; FAOSTAT also reports Taiwan inside its China total, but Taiwan is not near the cut-off. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -23,7 +23,7 @@
 		"id": "food-coffee-producers",
 		"category": "food",
 		"difficulty": 1,
-		"prompt": "Pick countries in the top 5 green coffee producers",
+		"prompt": "Pick countries in the top 5 green coffee producers (2024)",
 		"answers": [
 			"BRA",
 			"VNM",
@@ -31,7 +31,7 @@
 			"IDN",
 			"ETH"
 		],
-		"note": "Green coffee, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 5: Brazil, Viet Nam, Colombia, Indonesia, Ethiopia. Uganda is 6th, with 0.40 million tonnes against 0.58 million for Ethiopia. The ranking of ranks 3 and 4 can change between data years, but both stay in the top 5.",
+		"note": "Green coffee, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 5: Brazil, Viet Nam, Colombia, Indonesia, Ethiopia. Uganda is 6th, with 0.40 million tonnes against 0.58 million for Ethiopia. The ranking of ranks 3 and 4 can change between data years, but both stay in the top 5. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -40,7 +40,7 @@
 		"id": "food-cocoa-producers",
 		"category": "food",
 		"difficulty": 1,
-		"prompt": "Pick countries in the top 8 cocoa bean producers",
+		"prompt": "Pick countries in the top 8 cocoa bean producers (2024)",
 		"answers": [
 			"CIV",
 			"IDN",
@@ -51,7 +51,7 @@
 			"BRA",
 			"PER"
 		],
-		"note": "Cocoa beans, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: Cote d'Ivoire, Indonesia, Ghana, Ecuador, Nigeria, Cameroon, Brazil, Peru. Sierra Leone is 9th, with 94 thousand tonnes against 157 thousand for Peru. Ghana is 2nd in 2023 and 3rd in 2024.",
+		"note": "Cocoa beans, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: Cote d'Ivoire, Indonesia, Ghana, Ecuador, Nigeria, Cameroon, Brazil, Peru. Sierra Leone is 9th, with 94 thousand tonnes against 157 thousand for Peru. Ghana is 2nd in 2023 and 3rd in 2024. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -60,7 +60,7 @@
 		"id": "food-tea-producers",
 		"category": "food",
 		"difficulty": 1,
-		"prompt": "Pick countries in the top 7 tea producers",
+		"prompt": "Pick countries in the top 7 tea producers (2024)",
 		"answers": [
 			"CHN",
 			"IND",
@@ -70,27 +70,7 @@
 			"VNM",
 			"IDN"
 		],
-		"note": "Tea leaves, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 7: China, India, Kenya, Sri Lanka, Turkey, Viet Nam, Indonesia. Bangladesh is 8th, with 0.44 million tonnes against 0.66 million for Indonesia. China means mainland China; FAOSTAT also reports Taiwan inside its China total, but Taiwan is not near the cut-off.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "food-olive-producers",
-		"category": "food",
-		"difficulty": 2,
-		"prompt": "Pick countries in the top 8 olive producers",
-		"answers": [
-			"ESP",
-			"TUR",
-			"ITA",
-			"PRT",
-			"EGY",
-			"MAR",
-			"TUN",
-			"DZA"
-		],
-		"note": "Olives, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: Spain, Turkey, Italy, Portugal, Egypt, Morocco, Tunisia, Algeria. Syria is 9th, with 0.79 million tonnes against 0.91 million for Algeria. Ranks 6 to 8 are close, but all three are in the top 8.",
+		"note": "Tea leaves, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 7: China, India, Kenya, Sri Lanka, Turkey, Viet Nam, Indonesia. Bangladesh is 8th, with 0.44 million tonnes against 0.66 million for Indonesia. China means mainland China; FAOSTAT also reports Taiwan inside its China total, but Taiwan is not near the cut-off. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -99,7 +79,7 @@
 		"id": "food-avocado-producers",
 		"category": "food",
 		"difficulty": 2,
-		"prompt": "Pick countries in the top 5 avocado producers",
+		"prompt": "Pick countries in the top 5 avocado producers (2024)",
 		"answers": [
 			"MEX",
 			"COL",
@@ -107,7 +87,7 @@
 			"PER",
 			"IDN"
 		],
-		"note": "Avocados, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 5: Mexico, Colombia, Dominican Republic, Peru, Indonesia. Peru and Indonesia are almost equal (919,602 and 919,509 tonnes), but both are in the top 5. Kenya is 6th, with 0.59 million tonnes.",
+		"note": "Avocados, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 5: Mexico, Colombia, Dominican Republic, Peru, Indonesia. Peru and Indonesia are almost equal (919,602 and 919,509 tonnes), but both are in the top 5. Kenya is 6th, with 0.59 million tonnes. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -134,7 +114,7 @@
 	{
 		"id": "food-couscous-unesco",
 		"category": "food",
-		"difficulty": 3,
+		"difficulty": 2,
 		"prompt": "Pick countries named in UNESCO's couscous heritage listing",
 		"answers": [
 			"DZA",
@@ -148,20 +128,19 @@
 		"status": "draft"
 	},
 	{
-		"id": "food-cashew-producers",
+		"id": "food-flatbread-unesco",
 		"category": "food",
 		"difficulty": 3,
-		"prompt": "Pick countries in the top 6 cashew nut producers",
+		"prompt": "Pick countries named in UNESCO's \"Flatbread making and sharing culture\" listing",
 		"answers": [
-			"CIV",
-			"IND",
-			"TZA",
-			"VNM",
-			"GHA",
-			"BEN"
+			"AZE",
+			"IRN",
+			"KAZ",
+			"KGZ",
+			"TUR"
 		],
-		"note": "Cashew nuts in shell, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 6: Cote d'Ivoire, India, Tanzania, Viet Nam, Ghana, Benin. Brazil is 7th, with 159 thousand tonnes against 213 thousand for Benin. Ranks 5 and 6 are close, but both are in the top 6.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
+		"note": "The element \"Flatbread making and sharing culture: Lavash, Katyrma, Jupka, Yufka\" was added to the UNESCO Representative List of the Intangible Cultural Heritage of Humanity in 2016. The five submitting states are Azerbaijan, Iran, Kazakhstan, Kyrgyzstan and Turkey. Armenia has its own separate 2014 listing for lavash. It is not part of this element, so Armenia does not count.",
+		"source": "https://ich.unesco.org/en/Decisions/11.COM/10.b.2",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -169,7 +148,7 @@
 		"id": "food-hazelnut-producers",
 		"category": "food",
 		"difficulty": 3,
-		"prompt": "Pick countries in the top 6 hazelnut producers",
+		"prompt": "Pick countries in the top 6 hazelnut producers (2024)",
 		"answers": [
 			"TUR",
 			"ITA",
@@ -178,7 +157,7 @@
 			"CHL",
 			"GEO"
 		],
-		"note": "Hazelnuts in shell, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 6: Turkey, Italy, the United States, Azerbaijan, Chile, Georgia. The next country is China, with 25 thousand tonnes against 44 thousand for Georgia. Georgia means the country, not the US state.",
+		"note": "Hazelnuts in shell, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 6: Turkey, Italy, the United States, Azerbaijan, Chile, Georgia. The next country is China, with 25 thousand tonnes against 44 thousand for Georgia. Georgia means the country, not the US state. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"

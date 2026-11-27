@@ -21,7 +21,7 @@
 	{
 		"id": "landmarks-ten-tallest-buildings",
 		"category": "landmarks",
-		"difficulty": 1,
+		"difficulty": 2,
 		"prompt": "Pick countries with a building among the 10 tallest in the world",
 		"answers": [
 			"ARE",
@@ -64,24 +64,6 @@
 		"status": "draft"
 	},
 	{
-		"id": "landmarks-yugoslav-republics",
-		"category": "landmarks",
-		"difficulty": 2,
-		"prompt": "Pick countries that were republics of Socialist Yugoslavia",
-		"answers": [
-			"SVN",
-			"HRV",
-			"BIH",
-			"SRB",
-			"MNE",
-			"MKD"
-		],
-		"note": "Socialist Federal Republic of Yugoslavia had 6 republics. Kosovo was an autonomous province inside the Republic of Serbia, not a republic, so it does not count.",
-		"source": "https://en.wikipedia.org/wiki/Socialist_Federal_Republic_of_Yugoslavia",
-		"asOf": "",
-		"status": "draft"
-	},
-	{
 		"id": "landmarks-maya-civilization",
 		"category": "landmarks",
 		"difficulty": 2,
@@ -101,7 +83,7 @@
 	{
 		"id": "landmarks-great-spa-towns",
 		"category": "landmarks",
-		"difficulty": 2,
+		"difficulty": 3,
 		"prompt": "Pick countries with a town in the Great Spa Towns of Europe World Heritage Site",
 		"answers": [
 			"AUT",
@@ -114,46 +96,6 @@
 		],
 		"note": "UNESCO listed 11 spa towns in 7 countries in 2021: Baden bei Wien (Austria), Spa (Belgium), 3 towns in Czechia, Vichy (France), 3 towns in Germany, Montecatini Terme (Italy) and Bath (United Kingdom).",
 		"source": "https://en.wikipedia.org/wiki/Great_Spa_Towns_of_Europe",
-		"asOf": "",
-		"status": "draft"
-	},
-	{
-		"id": "landmarks-qhapaq-nan",
-		"category": "landmarks",
-		"difficulty": 3,
-		"prompt": "Pick countries that share the Qhapaq Nan Inca road World Heritage Site",
-		"answers": [
-			"ARG",
-			"BOL",
-			"CHL",
-			"COL",
-			"ECU",
-			"PER"
-		],
-		"note": "UNESCO listed the Qhapaq Nan (Andean Road System) in 2014. Six countries share the listing. These countries are the 6 parts of the road that crossed the Inca Empire.",
-		"source": "https://en.wikipedia.org/wiki/Qhapaq_%C3%91an",
-		"asOf": "",
-		"status": "draft"
-	},
-	{
-		"id": "landmarks-struve-geodetic-arc",
-		"category": "landmarks",
-		"difficulty": 3,
-		"prompt": "Pick countries with a point of the Struve Geodetic Arc World Heritage Site",
-		"answers": [
-			"NOR",
-			"SWE",
-			"FIN",
-			"RUS",
-			"EST",
-			"LVA",
-			"LTU",
-			"BLR",
-			"MDA",
-			"UKR"
-		],
-		"note": "UNESCO listed the Struve Geodetic Arc in 2005. It is a chain of 34 survey points from Norway to the Black Sea. The points are in 10 countries.",
-		"source": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc",
 		"asOf": "",
 		"status": "draft"
 	},

@@ -145,7 +145,7 @@
 	{
 		"id": "nature-eight-thousanders",
 		"category": "nature",
-		"difficulty": 3,
+		"difficulty": 2,
 		"prompt": "Pick countries that have a mountain higher than 8,000 m on their land or border",
 		"answers": [
 			"NPL",

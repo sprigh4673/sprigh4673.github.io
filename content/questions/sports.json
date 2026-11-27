@@ -51,37 +51,6 @@
 		"status": "draft"
 	},
 	{
-		"id": "sports-world-cup-hosts",
-		"category": "sports",
-		"difficulty": 1,
-		"prompt": "Pick countries that have hosted the FIFA Men's World Cup",
-		"answers": [
-			"URY",
-			"ITA",
-			"FRA",
-			"BRA",
-			"CHE",
-			"SWE",
-			"CHL",
-			"GBR",
-			"MEX",
-			"DEU",
-			"ARG",
-			"ESP",
-			"USA",
-			"KOR",
-			"JPN",
-			"ZAF",
-			"RUS",
-			"QAT",
-			"CAN"
-		],
-		"note": "Counts the host of each tournament from 1930 to 2026. Joint hosts all count: South Korea and Japan in 2002, and Canada, Mexico and the United States in 2026. England hosted in 1966 and counts as the United Kingdom. West Germany hosted in 1974 and counts as Germany. Future tournaments (2030 and later) do not count.",
-		"source": "https://en.wikipedia.org/wiki/FIFA_World_Cup_hosts",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
 		"id": "sports-winter-olympics-hosts",
 		"category": "sports",
 		"difficulty": 2,
@@ -160,27 +129,6 @@
 		"status": "draft"
 	},
 	{
-		"id": "sports-olympic-summer-and-winter-hosts",
-		"category": "sports",
-		"difficulty": 3,
-		"prompt": "Pick countries that have hosted both the Summer and the Winter Olympics",
-		"answers": [
-			"USA",
-			"FRA",
-			"ITA",
-			"JPN",
-			"DEU",
-			"CAN",
-			"KOR",
-			"CHN",
-			"RUS"
-		],
-		"note": "Counts Games held up to Milan Cortina 2026. Future Games do not count, so the Netherlands (Winter 2030 with France) is not an answer. Cancelled Games do not count. Moscow 1980 (Soviet Union) and Sochi 2014 count for Russia. Berlin and Munich (Summer) and Garmisch-Partenkirchen (Winter) count for Germany. Italy: Rome 1960 (Summer) and Cortina 1956, Turin 2006 and Milan Cortina 2026 (Winter).",
-		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
 		"id": "sports-f1-champion-nationalities",
 		"category": "sports",
 		"difficulty": 3,
@@ -202,7 +150,7 @@
 			"ZAF",
 			"NZL"
 		],
-		"note": "Uses the nationality that the champion raced under, from the 1950 season to the 2026 season. The 2026 title went to Kimi Antonelli (Italy), who won it in November 2026 with four rounds left. Italy already had champions (Farina 1950, Ascari 1952 and 1953). Examples: Jochen Rindt and Niki Lauda count for Austria. Nico Rosberg counts for Germany. Max Verstappen counts for the Netherlands. Jody Scheckter counts for South Africa. Denny Hulme counts for New Zealand.",
+		"note": "Uses the nationality that the champion raced under, from the 1950 season to the 2026 season. Italy counts for Giuseppe Farina (1950) and Alberto Ascari (1952, 1953). Examples: Jochen Rindt and Niki Lauda count for Austria. Nico Rosberg counts for Germany. Max Verstappen counts for the Netherlands. Jody Scheckter counts for South Africa. Denny Hulme counts for New Zealand.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -229,7 +177,7 @@
 			"DEU",
 			"COL"
 		],
-		"note": "Uses the nationality of each overall winner from 1903 to 2026. Tadej Pogacar (Slovenia) won the 2026 race, his fifth title. Chris Froome and Geraint Thomas count as the United Kingdom, as do Bradley Wiggins. Lance Armstrong lost his seven titles, but the United States still has Greg LeMond (1986, 1989, 1990). Switzerland has Kubler and Koblet. Germany has Jan Ullrich (1997). Colombia has Egan Bernal (2019).",
+		"note": "Uses the nationality of each overall winner from 1903 to 2026. Tadej Pogacar (Slovenia) won the 2026 race, his fifth title. Bradley Wiggins, Chris Froome and Geraint Thomas count for the United Kingdom. The United States counts for Greg LeMond (1986, 1989, 1990). Switzerland has Kubler and Koblet. Germany has Jan Ullrich (1997). Colombia has Egan Bernal (2019).",
 		"source": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
 		"asOf": "2026-11-27",
 		"status": "draft"

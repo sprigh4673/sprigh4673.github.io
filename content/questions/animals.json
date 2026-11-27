@@ -19,8 +19,8 @@
 	{
 		"id": "animals-cattle-numbers",
 		"category": "animals",
-		"difficulty": 1,
-		"prompt": "Pick countries in the top 7 for number of cattle",
+		"difficulty": 2,
+		"prompt": "Pick countries in the top 7 for number of cattle (2024)",
 		"answers": [
 			"BRA",
 			"IND",
@@ -30,7 +30,7 @@
 			"PAK",
 			"ARG"
 		],
-		"note": "Cattle, FAOSTAT stock data for 2024. Ranks 1 to 7: Brazil, India, the United States, Ethiopia, China, Pakistan, Argentina. Chad is 8th, with 39.6 million head against 52.8 million for Argentina. China means mainland China (FAOSTAT adds Taiwan, Hong Kong and Macao in its China total, which does not change the rank).",
+		"note": "Cattle, FAOSTAT stock data for 2024. Ranks 1 to 7: Brazil, India, the United States, Ethiopia, China, Pakistan, Argentina. Chad is 8th, with 39.6 million head against 52.8 million for Argentina. China means mainland China (FAOSTAT adds Taiwan, Hong Kong and Macao in its China total, which does not change the rank). To check, select this item, Stocks and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -39,14 +39,14 @@
 		"id": "animals-pig-numbers",
 		"category": "animals",
 		"difficulty": 1,
-		"prompt": "Pick countries in the top 4 for number of pigs",
+		"prompt": "Pick countries in the top 4 for number of pigs (2024)",
 		"answers": [
 			"CHN",
 			"USA",
 			"BRA",
 			"ESP"
 		],
-		"note": "Pigs (Swine / pigs), FAOSTAT stock data for 2024. Ranks 1 to 4: China, the United States, Brazil, Spain. Russia is 5th, with 29.0 million head against 34.6 million for Spain.",
+		"note": "Pigs (Swine / pigs), FAOSTAT stock data for 2024. Ranks 1 to 4: China, the United States, Brazil, Spain. Russia is 5th, with 29.0 million head against 34.6 million for Spain. To check, select this item, Stocks and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -104,7 +104,7 @@
 		"id": "animals-horse-numbers",
 		"category": "animals",
 		"difficulty": 2,
-		"prompt": "Pick countries in the top 5 for number of horses",
+		"prompt": "Pick countries in the top 5 for number of horses (2024)",
 		"answers": [
 			"MEX",
 			"USA",
@@ -112,7 +112,7 @@
 			"MNG",
 			"KAZ"
 		],
-		"note": "Horses, FAOSTAT stock data for 2024. Ranks 1 to 5: Mexico, the United States, Brazil, Mongolia, Kazakhstan. China is 6th, with 3.5 million head against 4.4 million for Kazakhstan.",
+		"note": "Horses, FAOSTAT stock data for 2024. Ranks 1 to 5: Mexico, the United States, Brazil, Mongolia, Kazakhstan. China is 6th, with 3.5 million head against 4.4 million for Kazakhstan. To check, select this item, Stocks and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -121,7 +121,7 @@
 		"id": "animals-sheep-numbers",
 		"category": "animals",
 		"difficulty": 2,
-		"prompt": "Pick countries in the top 5 for number of sheep",
+		"prompt": "Pick countries in the top 5 for number of sheep (2024)",
 		"answers": [
 			"CHN",
 			"IND",
@@ -129,7 +129,7 @@
 			"IRN",
 			"NGA"
 		],
-		"note": "Sheep, FAOSTAT stock data for 2024. Ranks 1 to 5: China, India, Australia, Iran, Nigeria. Chad is 6th, with 45.2 million head against 52.1 million for Nigeria. The Iran and Nigeria numbers are close (53.8 and 52.1 million), but both are in the top 5. China means mainland China.",
+		"note": "Sheep, FAOSTAT stock data for 2024. Ranks 1 to 5: China, India, Australia, Iran, Nigeria. Chad is 6th, with 45.2 million head against 52.1 million for Nigeria. The Iran and Nigeria numbers are close (53.8 and 52.1 million), but both are in the top 5. China means mainland China. To check, select this item, Stocks and 2024 on the FAOSTAT page.",
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -154,7 +154,7 @@
 	{
 		"id": "animals-gorilla-range",
 		"category": "animals",
-		"difficulty": 3,
+		"difficulty": 2,
 		"prompt": "Pick countries where wild gorillas live",
 		"answers": [
 			"AGO",
@@ -170,23 +170,6 @@
 		],
 		"note": "Counts the western gorilla (western lowland and Cross River) and the eastern gorilla (mountain and Grauer's). Western: Angola (Cabinda), Cameroon, Central African Republic, Republic of the Congo, Equatorial Guinea, Gabon, Nigeria. Eastern: DR Congo, Rwanda, Uganda. DR Congo also counts for its small western lowland population. Angola counts for its Cabinda exclave.",
 		"source": "https://en.wikipedia.org/wiki/Gorilla",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "animals-camel-numbers",
-		"category": "animals",
-		"difficulty": 3,
-		"prompt": "Pick countries in the top 5 for number of camels",
-		"answers": [
-			"TCD",
-			"SOM",
-			"SDN",
-			"KEN",
-			"SAU"
-		],
-		"note": "Camels (dromedary and Bactrian together), FAOSTAT stock data for 2024. Ranks 1 to 5: Chad, Somalia, Sudan, Kenya, Saudi Arabia. Niger is 6th, with 1.96 million head against 2.44 million for Saudi Arabia. Many of the numbers are FAO estimates, as the countries do not count camels each year.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	}
