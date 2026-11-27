@@ -1,7 +1,7 @@
 # Wunderlost: Phase 1 design
 
 - Date: 2026-11-27
-- Status: Draft for review
+- Status: Approved
 - Scope: Phase 1 of 3 (the daily game). Phases 2 and 3 get their own specs.
 
 ## 1. Summary
