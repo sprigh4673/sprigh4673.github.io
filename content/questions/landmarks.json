@@ -3,7 +3,7 @@
 		"id": "landmarks-new-seven-wonders",
 		"category": "landmarks",
 		"difficulty": 1,
-		"prompt": "Pick countries with a winner of the New 7 Wonders of the World (2007)",
+		"prompt": "Pick countries with one of the New 7 Wonders of the World",
 		"answers": [
 			"CHN",
 			"JOR",
@@ -34,7 +34,7 @@
 		"note": "The list uses completed buildings at their architectural height, as in the Wikipedia list of tallest buildings for 2026. Ranks 1 to 10 are Burj Khalifa, Merdeka 118, Shanghai Tower, Makkah Royal Clock Tower, Ping An Finance Centre, Lotte World Tower, One World Trade Center, Guangzhou CTF, Tianjin CTF and CITIC Tower (527.7 m). Taipei 101 (508 m) is 11th, so Taiwan does not count. There is no tie at the cut-off. Jeddah Tower is not complete.",
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "landmarks-soviet-republics",
@@ -58,7 +58,7 @@
 			"UKR",
 			"UZB"
 		],
-		"note": "The USSR had 15 union republics when it ended in 1991. Each one is now an independent country. Russia is the successor of the USSR and also counts as one of the 15 republics.",
+		"note": "The USSR had 15 union republics when it ended in 1991. Each one is now an independent country. Russia is the successor of the USSR and also counts as one of the 15 republics. Romania was never part of the USSR. It was an ally in the Eastern Bloc, like Poland, Hungary, Bulgaria and Czechoslovakia. Moldova, next to Romania, was a Soviet republic.",
 		"source": "https://en.wikipedia.org/wiki/Republics_of_the_Soviet_Union",
 		"asOf": "",
 		"status": "draft"
@@ -78,7 +78,7 @@
 		"note": "The ancient Maya area covers south-east Mexico, all of Guatemala and Belize, and the west of Honduras and El Salvador. Examples are Chichen Itza (Mexico), Tikal (Guatemala), Caracol (Belize), Copan (Honduras) and Tazumal (El Salvador).",
 		"source": "https://en.wikipedia.org/wiki/Maya_civilization",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "landmarks-great-spa-towns",
@@ -97,7 +97,7 @@
 		"note": "UNESCO listed 11 spa towns in 7 countries in 2021: Baden bei Wien (Austria), Spa (Belgium), 3 towns in Czechia, Vichy (France), 3 towns in Germany, Montecatini Terme (Italy) and Bath (United Kingdom).",
 		"source": "https://en.wikipedia.org/wiki/Great_Spa_Towns_of_Europe",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "landmarks-le-corbusier-sites",
@@ -116,7 +116,7 @@
 		"note": "UNESCO listed 17 works of Le Corbusier in 2016. The works are in 7 countries: France (10), Switzerland (2), and Belgium, Germany, Argentina, India and Japan (1 each).",
 		"source": "https://en.wikipedia.org/wiki/The_Architectural_Work_of_Le_Corbusier",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "landmarks-longest-suspension-bridges",
@@ -132,7 +132,7 @@
 		"note": "The list uses completed suspension bridges ranked by main span, as of November 2026. The 10 longest are in Turkey (1915 Canakkale Bridge), Japan (Akashi Kaikyo Bridge), China (several bridges) and Denmark (Great Belt Bridge). Yi Sun-sin Bridge in South Korea (1,545 m) is just outside the top 10, so South Korea does not count. Bridges under construction do not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "landmarks-disney-theme-parks",
@@ -148,7 +148,7 @@
 		"note": "The list counts open Disney-branded theme park resorts. They are in the United States (California and Florida), Japan (Tokyo), France (Paris), and China (Hong Kong and Shanghai). Hong Kong counts as China. Tokyo Disney Resort is owned by another company, but it uses the Disney name under licence, so Japan counts. Disneyland Abu Dhabi is planned, but it is not open, so the UAE does not count.",
 		"source": "https://en.wikipedia.org/wiki/Disney_Experiences",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "landmarks-legoland-parks",
@@ -169,6 +169,6 @@
 		"note": "The list counts open Legoland theme park resorts: Billund (Denmark), Windsor (United Kingdom), Deutschland (Germany), California, Florida and New York (United States), Malaysia, Dubai (United Arab Emirates), Japan, Korea and Shanghai (China, opened 2025). Legoland Discovery Centres are indoor attractions, so they do not count (for example in Belgium, the Netherlands, Canada and Australia). The Legoland Water Park at Gardaland in Italy is a water park and not a theme park, so Italy does not count. Parks in Shenzhen, Beijing and Sichuan are not open yet.",
 		"source": "https://en.wikipedia.org/wiki/Legoland",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	}
 ]

@@ -14,7 +14,7 @@
 		"note": "A Nordic cross flag has a cross that is off the centre, with the vertical bar near the hoist. Only 5 countries use this design as the national flag. The Faroe Islands and Aland have their own flags with this design. These flags are not national flags. Greenland has no Nordic cross. Switzerland has a centred cross, so it does not count.",
 		"source": "https://en.wikipedia.org/wiki/Nordic_cross_flag",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-stan-names",
@@ -33,7 +33,7 @@
 		"note": "The English short name of the country must end in -stan. Kurdistan, Hindustan and Baluchistan are not countries in the game list.",
 		"source": "https://en.wikipedia.org/wiki/-stan",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-union-jack-flags",
@@ -50,7 +50,7 @@
 		"note": "The national flag must include the Union Jack. The flag of the United Kingdom is the Union Jack, so it counts. Australia, New Zealand, Fiji and Tuvalu have it in the top corner. Flags of territories, such as Bermuda, do not add a country. The Cook Islands and Niue are not in the 197 countries. The Tuvalu flag removed the Union Jack in 1996 and put it back in 1997.",
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_with_the_Union_Jack_displayed_on_their_flag",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-portuguese-official",
@@ -71,7 +71,7 @@
 		"note": "These are the 9 member states of the Community of Portuguese Language Countries. Portuguese is an official language in each one. In Guinea-Bissau and Sao Tome and Principe, no law names it, but it is the language of the government and the courts. Equatorial Guinea added Portuguese to its constitution as a third official language. East Timor has Tetum and Portuguese in its constitution. Macau is a region of China, and China does not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Portuguese_is_an_official_language",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-german-official",
@@ -89,7 +89,7 @@
 		"note": "German must be official at national level. Switzerland, Luxembourg and Belgium have German as one of 3 official languages, and the law of each country says so. Italy (South Tyrol) and Denmark give German a regional status only. They do not count. Namibia has English as its only official language.",
 		"source": "https://en.wikipedia.org/wiki/German_language",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-peso-currencies",
@@ -109,7 +109,7 @@
 		"note": "The national currency in use now must have peso in its name. The Philippine peso is also called the piso. The Cuban convertible peso ended in 2020, but the Cuban peso stays. Bolivia, Ecuador, Guatemala and other countries used a peso in the past but use other currencies now.",
 		"source": "https://en.wikipedia.org/wiki/Peso",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-pound-currencies",
@@ -127,7 +127,7 @@
 		"note": "The national currency in use now must have pound in its name. These are the pound sterling, and the Egyptian, Lebanese, Syrian, Sudanese and South Sudanese pound. Territories that use a pound, such as Gibraltar and the Falkland Islands, count for the United Kingdom, which is already in the list. Cyprus and Ireland used a pound in the past, and now use the euro.",
 		"source": "https://en.wikipedia.org/wiki/Pound_(currency)",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-cfa-franc",
@@ -153,7 +153,7 @@
 		"note": "The list has 8 West African states (West African CFA franc, BCEAO) and 6 Central African states (Central African CFA franc, BEAC). Comoros, Burundi, Rwanda, Djibouti, Guinea, the DR Congo, Switzerland and Liechtenstein use other francs. They do not count. Guinea left the CFA franc in 1960 and Mauritania left in 1973.",
 		"source": "https://en.wikipedia.org/wiki/CFA_franc",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-eurovision-multiple-winners",
@@ -178,7 +178,7 @@
 		"note": "The list counts wins up to the 2026 contest, which Bulgaria won. The cut-off is 3 wins. Germany and Spain have 2 wins each, so they do not count. Austria, Denmark, Italy, Norway, Switzerland and Ukraine have exactly 3 wins. The 1969 contest had 4 winners, and each one gets a win. The 1989 win of Yugoslavia goes to no country in the game.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "culture-nobel-literature-spanish",
@@ -196,6 +196,6 @@
 		"note": "The Nobel Prize in Literature has 11 laureates who wrote in Spanish, from 1904 to 2010: Spain (5), Chile (Mistral, Neruda), Guatemala (Asturias), Colombia (Garcia Marquez), Mexico (Paz) and Peru (Vargas Llosa). Vargas Llosa is Peruvian and Spanish, and Spain is already in the list. Argentina has no laureate. The 2026 laureate, Anne Carson, writes in English.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	}
 ]

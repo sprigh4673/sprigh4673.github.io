@@ -1,98 +1,5 @@
 [
 	{
-		"id": "food-rice-producers",
-		"category": "food",
-		"difficulty": 1,
-		"prompt": "Pick countries in the top 8 rice producers (2024)",
-		"answers": [
-			"IND",
-			"CHN",
-			"BGD",
-			"IDN",
-			"VNM",
-			"THA",
-			"MMR",
-			"PHL"
-		],
-		"note": "Paddy rice, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: India, China, Bangladesh, Indonesia, Viet Nam, Thailand, Myanmar, the Philippines. Pakistan is 9th, with 14.6 million tonnes against 19.1 million for the Philippines. China means mainland China; FAOSTAT also reports Taiwan inside its China total, but Taiwan is not near the cut-off. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "food-coffee-producers",
-		"category": "food",
-		"difficulty": 1,
-		"prompt": "Pick countries in the top 5 green coffee producers (2024)",
-		"answers": [
-			"BRA",
-			"VNM",
-			"COL",
-			"IDN",
-			"ETH"
-		],
-		"note": "Green coffee, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 5: Brazil, Viet Nam, Colombia, Indonesia, Ethiopia. Uganda is 6th, with 0.40 million tonnes against 0.58 million for Ethiopia. The ranking of ranks 3 and 4 can change between data years, but both stay in the top 5. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "food-cocoa-producers",
-		"category": "food",
-		"difficulty": 1,
-		"prompt": "Pick countries in the top 8 cocoa bean producers (2024)",
-		"answers": [
-			"CIV",
-			"IDN",
-			"GHA",
-			"ECU",
-			"NGA",
-			"CMR",
-			"BRA",
-			"PER"
-		],
-		"note": "Cocoa beans, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 8: Cote d'Ivoire, Indonesia, Ghana, Ecuador, Nigeria, Cameroon, Brazil, Peru. Sierra Leone is 9th, with 94 thousand tonnes against 157 thousand for Peru. Ghana is 2nd in 2023 and 3rd in 2024. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "food-tea-producers",
-		"category": "food",
-		"difficulty": 1,
-		"prompt": "Pick countries in the top 7 tea producers (2024)",
-		"answers": [
-			"CHN",
-			"IND",
-			"KEN",
-			"LKA",
-			"TUR",
-			"VNM",
-			"IDN"
-		],
-		"note": "Tea leaves, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 7: China, India, Kenya, Sri Lanka, Turkey, Viet Nam, Indonesia. Bangladesh is 8th, with 0.44 million tonnes against 0.66 million for Indonesia. China means mainland China; FAOSTAT also reports Taiwan inside its China total, but Taiwan is not near the cut-off. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "food-avocado-producers",
-		"category": "food",
-		"difficulty": 2,
-		"prompt": "Pick countries in the top 5 avocado producers (2024)",
-		"answers": [
-			"MEX",
-			"COL",
-			"DOM",
-			"PER",
-			"IDN"
-		],
-		"note": "Avocados, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 5: Mexico, Colombia, Dominican Republic, Peru, Indonesia. Peru and Indonesia are almost equal (919,602 and 919,509 tonnes), but both are in the top 5. Kenya is 6th, with 0.59 million tonnes. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
 		"id": "food-mediterranean-diet-unesco",
 		"category": "food",
 		"difficulty": 2,
@@ -109,7 +16,7 @@
 		"note": "The Mediterranean diet is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. It was listed in 2010 for Greece, Italy, Morocco and Spain, and extended in 2013 to Cyprus, Croatia and Portugal. The seven countries are the submitting states in the current UNESCO file. Other countries on the Mediterranean sea are not part of the listing.",
 		"source": "https://ich.unesco.org/en/RL/mediterranean-diet-00884",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-couscous-unesco",
@@ -125,7 +32,7 @@
 		"note": "Couscous (knowledge, know-how and practices of its production and consumption) was added to the UNESCO Representative List of the Intangible Cultural Heritage of Humanity in 2020. The four submitting states are Algeria, Mauritania, Morocco and Tunisia. Libya, Egypt and others are not part of the listing.",
 		"source": "https://ich.unesco.org/en/RL/couscous-mediterranean-01602",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-flatbread-unesco",
@@ -142,25 +49,7 @@
 		"note": "The element \"Flatbread making and sharing culture: Lavash, Katyrma, Jupka, Yufka\" was added to the UNESCO Representative List of the Intangible Cultural Heritage of Humanity in 2016. The five submitting states are Azerbaijan, Iran, Kazakhstan, Kyrgyzstan and Turkey. Armenia has its own separate 2014 listing for lavash. It is not part of this element, so Armenia does not count.",
 		"source": "https://ich.unesco.org/en/Decisions/11.COM/10.b.2",
 		"asOf": "2026-11-27",
-		"status": "draft"
-	},
-	{
-		"id": "food-hazelnut-producers",
-		"category": "food",
-		"difficulty": 3,
-		"prompt": "Pick countries in the top 6 hazelnut producers (2024)",
-		"answers": [
-			"TUR",
-			"ITA",
-			"USA",
-			"AZE",
-			"CHL",
-			"GEO"
-		],
-		"note": "Hazelnuts in shell, FAOSTAT production data for 2024 (Crops and livestock products). Ranks 1 to 6: Turkey, Italy, the United States, Azerbaijan, Chile, Georgia. The next country is China, with 25 thousand tonnes against 44 thousand for Georgia. Georgia means the country, not the US state. To check, select this item, Production quantity and 2024 on the FAOSTAT page.",
-		"source": "https://www.fao.org/faostat/en/data/QCL",
-		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-bocuse-dor-winners",
@@ -178,6 +67,6 @@
 		"note": "Counts the gold medal team of each Bocuse d'Or from the first final in 1987 to the 2025 final. Winners: France (nine times, last in 2025), Norway (1993, 1999, 2003, 2009, 2015), Denmark (2011, 2019, 2023), Sweden (1997), the United States (2017) and Luxembourg (1989). Silver and bronze medals do not count, so Belgium, Germany, Iceland and others are not answers. The continental contests (Bocuse d'Or Europe, Asia-Pacific and Americas) do not count. The next world final is in 2027.",
 		"source": "https://en.wikipedia.org/wiki/Bocuse_d%27Or",
 		"asOf": "2026-11-27",
-		"status": "draft"
+		"status": "approved"
 	}
 ]
