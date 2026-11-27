@@ -22,7 +22,16 @@ export default defineConfig({
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.test.js'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'scripts/**/*.db.test.js']
+				}
+			},
+			{
+				// Needs the local Supabase database: npx supabase db start
+				extends: './vite.config.ts',
+				test: {
+					name: 'db',
+					environment: 'node',
+					include: ['scripts/**/*.db.test.js']
 				}
 			}
 		]
