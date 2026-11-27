@@ -1,8 +1,17 @@
 import { feature, merge } from 'topojson-client';
 import { presimplify, simplify, sphericalTriangleArea } from 'topojson-simplify';
-import { geoContains } from 'd3-geo';
+import { geoContains, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { mapFeature } from './mapping.js';
 
+/** The map width in map units. */
+const WIDTH = 1000;
+/** A country whose largest part is smaller than this, in map units, also gets a dot. */
+const DOT_SIZE = 8;
+/**
+ * Places [longitude, latitude] for the dots of countries that have no shape in the data.
+ * @type {Record<string, [number, number]>}
+ */
+const DOT_PLACES = { TUV: [179.2, -8.5] };
 /** Simplification: a point goes away when its triangle is smaller than this, in steradians. */
 const MIN_WEIGHT = 1e-6;
 /** A place in Crimea [longitude, latitude]. */
@@ -59,4 +68,49 @@ export function toFeatures(topology, codes) {
 		properties: mapping,
 		geometry: merge(topo, geometries)
 	}));
+}
+
+/**
+ * Projects the features. Adds dots for small countries and for countries with no shape.
+ * @param {any[]} features from toFeatures
+ * @param {{ code: string }[]} countries
+ */
+export function drawMap(features, countries) {
+	const drawn = new Set(features.filter((f) => !f.properties.name).map((f) => f.properties.code));
+	const missing = countries
+		.filter((c) => !drawn.has(c.code))
+		.map(({ code }) => {
+			const place = DOT_PLACES[code];
+			if (!place)
+				throw new Error(
+					`Country ${code} has no shape. Add a place for it to DOT_PLACES in scripts/map/build.js.`
+				);
+			return {
+				type: 'Feature',
+				properties: { code },
+				geometry: { type: 'Point', coordinates: place }
+			};
+		});
+	// The map box holds the land and the dots of the countries with no shape.
+	const collection = { type: 'FeatureCollection', features: [...features, ...missing] };
+	const projection = geoNaturalEarth1().fitWidth(WIDTH, collection);
+	const path = geoPath(projection).digits(1);
+	const round = (/** @type {number} */ n) => Math.round(n * 10) / 10;
+	const shapes = features.map((f) => {
+		/** @type {import('./mapping.js').Mapping & { d?: string, dot?: number[] }} */
+		const shape = { ...f.properties, d: path(f) };
+		if (shape.code && !shape.name) {
+			const largest = f.geometry.coordinates
+				.map((coordinates) => ({ type: 'Polygon', coordinates }))
+				.reduce((a, b) => (path.area(a) >= path.area(b) ? a : b));
+			const [[x0, y0], [x1, y1]] = path.bounds(largest);
+			if (Math.max(x1 - x0, y1 - y0) < DOT_SIZE) shape.dot = path.centroid(largest).map(round);
+		}
+		return shape;
+	});
+	for (const { properties, geometry } of missing) {
+		shapes.push({ ...properties, dot: path.centroid(geometry).map(round) });
+	}
+	const height = Math.ceil(path.bounds(collection)[1][1]);
+	return { width: WIDTH, height, shapes };
 }

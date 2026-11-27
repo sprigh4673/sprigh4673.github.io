@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { geoContains } from 'd3-geo';
-import { toFeatures } from './build.js';
+import { toFeatures, drawMap } from './build.js';
 
 /** @type {{ code: string }[]} */
 const countries = JSON.parse(readFileSync('content/countries.json', 'utf8'));
@@ -41,5 +41,43 @@ describe('toFeatures', () => {
 		const shapes = features.filter((f) => !f.properties.name).map((f) => f.properties.code);
 		expect(shapes.length).toBe(new Set(shapes).size);
 		expect(countries.filter((c) => !shapes.includes(c.code)).map((c) => c.code)).toEqual(['TUV']);
+	});
+});
+
+describe('drawMap', () => {
+	/** @type {ReturnType<typeof drawMap>} */
+	let map;
+	beforeAll(() => {
+		map = drawMap(features, countries);
+	});
+
+	it('makes a map 1000 units wide with the land inside it', () => {
+		expect(map.width).toBe(1000);
+		expect(map.height).toBeGreaterThan(400);
+		for (const { dot } of map.shapes.filter((s) => s.dot)) {
+			expect(dot?.[0]).toBeGreaterThanOrEqual(0);
+			expect(dot?.[0]).toBeLessThanOrEqual(map.width);
+			expect(dot?.[1]).toBeGreaterThanOrEqual(0);
+			expect(dot?.[1]).toBeLessThanOrEqual(map.height);
+		}
+	});
+
+	it('shows every country as a shape or a dot', () => {
+		const shown = new Set(map.shapes.filter((s) => !s.name).map((s) => s.code));
+		expect(countries.filter((c) => !shown.has(c.code))).toEqual([]);
+	});
+
+	it('gives a dot to a small country and to a country with no shape', () => {
+		const shape = (/** @type {string} */ code) =>
+			map.shapes.find((s) => s.code === code && !s.name);
+		expect(shape('MLT')?.dot).toHaveLength(2);
+		expect(shape('TUV')).toEqual({ code: 'TUV', dot: expect.any(Array) });
+		expect(shape('RUS')?.dot).toBeUndefined();
+	});
+
+	it('fails on a country with no shape and no dot place', () => {
+		expect(() => drawMap(features, [...countries, { code: 'ZZZ' }])).toThrow(
+			'Country ZZZ has no shape'
+		);
 	});
 });
