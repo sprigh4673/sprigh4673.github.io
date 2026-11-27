@@ -23,13 +23,18 @@ select throws_ok(
 reset role;
 select table_privs_are('public', 'countries', 'anon', array['SELECT'], 'anon can only read countries');
 select table_privs_are('public', 'countries', 'authenticated', array['SELECT'], 'players can only read countries');
+select is_empty(
+	$$select p.oid::regprocedure from pg_catalog.pg_proc p
+	where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
+	and p.proconfig is distinct from array['search_path=pg_catalog, pg_temp']$$,
+	'every game function puts pg_temp last'
+);
 
 -- A temporary type with the name of a built-in type must not run inside the game functions.
 set local role authenticated;
 create function pg_temp.trap(d pg_catalog.date) returns boolean language plpgsql as $$ begin raise exception 'shadowed'; end $$;
 create domain pg_temp.date as pg_catalog.date check (pg_temp.trap(value));
 select lives_ok('select public.get_puzzle()', 'a temporary type cannot take over get_puzzle');
-select lives_ok('select public.get_my_stats()', 'a temporary type cannot take over get_my_stats');
 
 select * from finish();
 rollback;
