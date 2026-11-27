@@ -18,6 +18,7 @@ Play at <https://wunderlost-game.github.io/>.
 | `npx supabase db reset` | Makes the local database empty and applies the migrations again. |
 | `npm run test:db` | Runs the database tests. Needs the local database. |
 | `npm run content:upload` | Writes the content to the database in `DATABASE_URL`. See `.env.example`. |
+| `npm run map:build` | Makes `static/map/world.json` from the Natural Earth data. Run it after a change to `scripts/map/`. |
 
 ## Documents
 

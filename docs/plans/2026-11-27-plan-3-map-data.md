@@ -968,7 +968,7 @@ In `docs/plans/2026-11-27-phase-1-roadmap.md`, add these items at the end of the
 7. Draw the dots at the same screen size at every zoom. After a playtest, change `DOT_SIZE` in `scripts/map/build.js` if too many or too few countries get a dot.
 8. Show "Map data: Natural Earth" on the privacy page. The data is in the public domain, so this credit is optional.
 9. The map has no shape for 13 very small territories, for example Bermuda. Other small territories are only specks, for example Anguilla and Aruba. 7 very small countries have only a dot, for example Vatican City.
-10. The Tuvalu dot is at the right edge of the map (x = 1000), and the Fiji dot is at x = 990.8. Parts of Fiji and Kiribati touch both edges (x = 0 and x = 1000). Keep a margin of at least the dot radius around the map, in the viewBox and in the zoom translate extent. Then these dots are not cut off.
+10. The Tuvalu dot is at the right edge of the map (x = 1000), and the Fiji dot is at x = 990.8. Parts of Fiji are near both edges (x = 0.5 and x = 997.8). Keep a margin of at least the dot radius around the map, in the viewBox and in the zoom translate extent. Then these dots are not cut off.
 11. These pairs of dots are less than 5 map units apart: VCT and LCA, KNA and ATG, QAT and BHR, RWA and BDI, MNE and XKX, MKD and XKX, VCT and GRD, LCA and BRB, VCT and BRB. In the playtest, check the taps on these dots at 1× zoom.
 ```
 

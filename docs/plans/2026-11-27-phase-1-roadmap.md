@@ -56,6 +56,12 @@ These notes come from the reviews of Plan 1.
 3. After a playtest, think about a word-start rank in search, and about "st" and "saint".
 4. For the local full stack (`npx supabase start`), set `"enable_anonymous_sign_ins": true` in `supabase/config.jsonc`.
 5. The JSON shapes of the game functions are in Plan 2, "Decisions in this plan", item 3.
+6. The format of `static/map/world.json` is in Plan 3, "Decisions in this plan", item 2. Use `shapeLabel` from `src/lib/game/map.ts` for the labels.
+7. Draw the dots at the same screen size at every zoom. After a playtest, change `DOT_SIZE` in `scripts/map/build.js` if too many or too few countries get a dot.
+8. Show "Map data: Natural Earth" on the privacy page. The data is in the public domain, so this credit is optional.
+9. The map has no shape for 13 very small territories, for example Bermuda. Other small territories are only specks, for example Anguilla and Aruba. 7 very small countries have only a dot, for example Vatican City.
+10. The Tuvalu dot is at the right edge of the map (x = 1000), and the Fiji dot is at x = 990.8. Parts of Fiji are near both edges (x = 0.5 and x = 997.8). Keep a margin of at least the dot radius around the map, in the viewBox and in the zoom translate extent. Then these dots are not cut off.
+11. These pairs of dots are less than 5 map units apart: VCT and LCA, KNA and ATG, QAT and BHR, RWA and BDI, MNE and XKX, MKD and XKX, VCT and GRD, LCA and BRB, VCT and BRB. In the playtest, check the taps on these dots at 1× zoom.
 
 ### Plan 5: Content
 

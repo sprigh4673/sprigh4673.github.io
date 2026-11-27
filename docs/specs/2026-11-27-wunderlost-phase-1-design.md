@@ -109,8 +109,8 @@ The best daily total is 3,600. The worst daily total is −600.
 1. The game has 197 countries: the 193 UN members, Vatican City, Palestine, Kosovo and Taiwan. Each one counts as its own country.
 2. Each country has a 3-letter code (ISO 3166-1 alpha-3, and `XKX` for Kosovo), an English short name and search aliases. Examples of aliases: "USA", "UK", "Holland", "Czech Republic", "Ivory Coast", "Burma", "Swaziland".
 3. A territory counts for its sovereign country. Examples: Greenland counts as Denmark, Puerto Rico as the United States, French Guiana as France.
-4. For disputed areas, the game follows the UN. Crimea counts as Ukraine, Northern Cyprus as Cyprus, Somaliland as Somalia.
-5. Western Sahara belongs to no country. The player cannot pick it.
+4. For disputed areas, the game follows the UN. Crimea counts as Ukraine, Northern Cyprus as Cyprus, Somaliland as Somalia, and the Chagos Archipelago as Mauritius.
+5. Western Sahara and the Siachen Glacier belong to no country. The player cannot pick them.
 6. Search matches names and aliases. It ignores case and accents.
 7. One file, `content/countries.json`, is the source for the country list. The front end and the database both use it.
 
@@ -198,7 +198,7 @@ Supabase
 
 1. A build script makes `static/map/world.json` from Natural Earth 1:50m data (the `world-atlas` package).
 2. The script removes Antarctica and projects the shapes with the Natural Earth 1 projection.
-3. The script maps every Natural Earth feature to one of three things: a country code, a sovereign country code (for a territory), or "none" (for Western Sahara). The script fails on a feature with no mapping.
+3. The script maps every Natural Earth feature to one of three things: a country code, a sovereign country code (for a territory), or "none" (for Western Sahara and the Siachen Glacier). The script fails on a feature with no mapping.
 4. The script simplifies the shapes. The target file size is under 250 KB after gzip.
 5. Countries too small to tap at the default zoom get a dot. A country with no shape in the data gets a dot at its location. Search always finds every country.
 6. Zoom goes from 1× to 12×. The map also has "+", "−" and "Reset" buttons.
