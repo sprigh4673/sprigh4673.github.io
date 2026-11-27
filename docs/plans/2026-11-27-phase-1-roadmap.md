@@ -54,6 +54,8 @@ These notes come from the reviews of Plan 1.
 1. Replace the template home page, the template favicon and the empty `src/lib/index.ts`.
 2. Keep the category ids and their labels in one place for the UI and the scripts.
 3. After a playtest, think about a word-start rank in search, and about "st" and "saint".
+4. For the local full stack (`npx supabase start`), set `"enable_anonymous_sign_ins": true` in `supabase/config.jsonc`.
+5. The JSON shapes of the game functions are in Plan 2, "Decisions in this plan", item 3.
 
 ### Plan 5: Content
 
