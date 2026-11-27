@@ -967,6 +967,9 @@ In `docs/plans/2026-11-27-phase-1-roadmap.md`, add these items at the end of the
 6. The format of `static/map/world.json` is in Plan 3, "Decisions in this plan", item 2. Use `shapeLabel` from `src/lib/game/map.ts` for the labels.
 7. Draw the dots at the same screen size at every zoom. After a playtest, change `DOT_SIZE` in `scripts/map/build.js` if too many or too few countries get a dot.
 8. Show "Map data: Natural Earth" on the privacy page. The data is in the public domain, so this credit is optional.
+9. The map has no shape for 13 very small territories, for example Bermuda. Other small territories are only specks, for example Anguilla and Aruba. 7 very small countries have only a dot, for example Vatican City.
+10. The Tuvalu dot is at the right edge of the map (x = 1000), and the Fiji dot is at x = 990.8. Parts of Fiji and Kiribati touch both edges (x = 0 and x = 1000). Keep a margin of at least the dot radius around the map, in the viewBox and in the zoom translate extent. Then these dots are not cut off.
+11. These pairs of dots are less than 5 map units apart: VCT and LCA, KNA and ATG, QAT and BHR, RWA and BDI, MNE and XKX, MKD and XKX, VCT and GRD, LCA and BRB, VCT and BRB. In the playtest, check the taps on these dots at 1× zoom.
 ```
 
 - [ ] **Step 4: Run all checks**
@@ -975,7 +978,7 @@ In `docs/plans/2026-11-27-phase-1-roadmap.md`, add these items at the end of the
 npm test
 ```
 
-Expected: `Test Files  9 passed (9)` and `Tests  61 passed (61)`.
+Expected: `Test Files  9 passed (9)` and `Tests  63 passed (63)`.
 
 ```bash
 npm run check
@@ -1000,7 +1003,7 @@ npm run map:build
 git status --short
 ```
 
-Expected: `Wrote static/map/world.json: 431 KB, 146 KB after gzip.` Then only `M README.md`, `M docs/plans/2026-11-27-phase-1-roadmap.md` and `M docs/specs/2026-11-27-wunderlost-phase-1-design.md`. The map file does not change.
+Expected: `Wrote static/map/world.json: 421 KB, 144 KB after gzip.` Then only `M README.md`, `M docs/plans/2026-11-27-phase-1-roadmap.md` and `M docs/specs/2026-11-27-wunderlost-phase-1-design.md`. The map file does not change.
 
 - [ ] **Step 5: Commit**
 
@@ -1010,3 +1013,11 @@ git commit -m "docs: add the map build and the map decisions" -m "Co-Authored-By
 ```
 
 Expected: `git status --short` shows nothing.
+
+## Changes after review
+
+The code review during execution changed some files after the task text above. The files in the repo are the reference.
+
+| Commit | Change |
+|---|---|
+| `0e13eeb` | `drawMap` removes each path part that has fewer than 3 different points, because it has no area. It also removes a shape that then has no path and no dot. 13 very small territories are no longer on the map, and 7 very small countries have only a dot. The map is 421 KB, 144 KB after gzip, with 226 shapes. New tests: path parts with no area, and the Chagos Archipelago and Siachen Glacier rows. The test total is 63. |
