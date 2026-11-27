@@ -1810,3 +1810,12 @@ git commit -m "docs: add the database commands to the README" -m "Co-Authored-By
 ```
 
 Expected: `git status --short` shows nothing.
+
+## Changes after review
+
+The code reviews during execution changed some files after the task text above. The files in the repo are the reference.
+
+| Commit | Change |
+|---|---|
+| `fce4982` | The closing-time tests have puzzles for yesterday and tomorrow, so that only the date rule closes them. All functions use `search_path = pg_catalog, pg_temp`. Countries: `revoke all`, then `grant select`. `submit_picks` raises `bad_question` when the question does not exist or is not approved, and `bad_picks` for picks in more than 1 dimension. New index `plays_date_idx`. New tests: exact country privileges, temporary types, null question, 2-D picks, draft and missing questions, the streak boundary at 2 days. pgTAP total: 65. |
+| `e438fa2` | `uploadContent` checks before any write. It refuses to change the answers of a question in a day that has plays, and its errors list every blocked day or question. `.env.example` says to URL-encode the password. The db test total is 4. |

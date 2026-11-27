@@ -67,3 +67,16 @@ These notes come from the reviews of Plan 1.
 1. Publish with `actions/deploy-pages`. Then `.nojekyll` is not necessary.
 2. `/play/` with a trailing slash goes to the `404.html` fallback, and the page still works. GitHub Pages sends HTTP status 404 for the fallback page. Check this on the live site.
 3. On launch day, reset `content/schedule.json` to `[]` and make the schedule again.
+4. Before that reset, delete the test plays and puzzle days in the live database. The upload refuses to change a day that has plays, and its error lists those days.
+5. Make sure that the exposed schemas of the live project are only `public` and `graphql_public`, as in `supabase/config.jsonc`.
+6. Keep the PostgREST setting `db-tx-end` at its default (`commit`). Otherwise a player can ask for a rollback and see the answers without a saved play.
+
+## Notes for Phase 2
+
+These notes come from the database review of Plan 2.
+
+1. A player can use a second anonymous account to see the answers first. Leaderboards need a rule for this, for example only full accounts on the leaderboard, and a CAPTCHA on anonymous sign-in.
+2. Deleting an anonymous user also deletes the plays (`on delete cascade`). A clean-up job for old anonymous users therefore removes leaderboard history.
+3. Supabase gives `anon` and `authenticated` rights on every new table and function in `public`. Each new table and function needs explicit `revoke` and `grant` statements, as in Plan 2.
+4. A leaderboard function must return only scores and display names, never user ids.
+5. Streaks count calendar days. A day with no puzzle ends every streak, so keep a puzzle on every day.

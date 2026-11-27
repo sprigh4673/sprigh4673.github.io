@@ -223,7 +223,7 @@ Row Level Security is on for every table. The Data API does not expose the `priv
 
 ### 8.5 Supabase: functions
 
-All functions are `SECURITY DEFINER` with an empty `search_path`. Only the `authenticated` role can call them. Anonymous users have this role.
+All functions are `SECURITY DEFINER` with `search_path = pg_catalog, pg_temp`. This puts temporary objects last, so they cannot replace built-in types. Only the `authenticated` role can call them. Anonymous users have this role.
 
 `get_puzzle(p_date date default null) returns jsonb`
 
@@ -240,10 +240,11 @@ All functions are `SECURITY DEFINER` with an empty `search_path`. Only the `auth
 3. If `p_question` is not 1, 2 or 3, raise `bad_question`.
 4. If `p_picks` has fewer than 1 or more than 4 codes, raise `bad_picks`.
 5. If a code appears twice, or is not in `public.countries`, raise `bad_picks`.
-6. If the caller already submitted this question, raise `already_submitted`.
-7. Calculate the result of each pick and the score with the formula in section 4.1.
-8. Save the play.
-9. Return the reveal: each pick with its result, the multiplier (1, 2 or 3, or 0 when the gamble is lost), the score, all correct answers, the note, the source and the "as of" date.
+6. If the question of the puzzle does not exist or is not approved, raise `bad_question`.
+7. If the caller already submitted this question, raise `already_submitted`.
+8. Calculate the result of each pick and the score with the formula in section 4.1.
+9. Save the play.
+10. Return the reveal: each pick with its result, the multiplier (1, 2 or 3, or 0 when the gamble is lost), the score, all correct answers, the note, the source and the "as of" date.
 
 `get_my_stats() returns jsonb`
 
