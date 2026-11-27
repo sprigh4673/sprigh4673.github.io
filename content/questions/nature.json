@@ -77,7 +77,7 @@
 			"SOM",
 			"IDN"
 		],
-		"note": "The equator crosses land in 11 countries. Sao Tome and Principe counts because it crosses the islet Ilheu das Rolas. Ecuador counts for its mainland and for the Galapagos. Uganda counts, as the line also crosses Lake Victoria there. The equator crosses only the territorial sea of the Maldives, Kiribati and the United States (Baker Island), so these do not count.",
+		"note": "The equator crosses land in 11 countries. Sao Tome and Principe counts because it crosses the islet Ilheu das Rolas. Ecuador counts for its mainland and for the Galapagos. Uganda counts, because the line crosses its land and Lake Victoria. The equator crosses only the territorial sea of the Maldives, Kiribati and the United States (Baker Island), so these do not count.",
 		"source": "https://en.wikipedia.org/wiki/Equator",
 		"asOf": "",
 		"status": "draft"
@@ -176,7 +176,7 @@
 			"BDI",
 			"COD"
 		],
-		"note": "The Nile basin covers 11 countries. Eritrea, Kenya, Tanzania, Rwanda, Burundi and the Democratic Republic of the Congo count because part of their land drains to the Nile. The Nile does not flow through all of them. Countries such as Chad and Libya are not in the basin.",
+		"note": "The Nile basin covers 11 countries. Eritrea, Kenya, Tanzania, Rwanda, Burundi and the Democratic Republic of the Congo count because part of their land drains to the Nile. The Nile does not flow through all of them. Countries such as Chad and Libya are not in the basin. A very small area of the Central African Republic may drain to the Nile, but the usual list of 11 basin countries does not include it, so it does not count.",
 		"source": "https://en.wikipedia.org/wiki/Nile",
 		"asOf": "",
 		"status": "draft"

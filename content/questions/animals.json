@@ -12,7 +12,7 @@
 			"DNK"
 		],
 		"note": "Wild polar bears live in five range states. The United States population is in Alaska. Norway's is on Svalbard. Denmark's is in Greenland, and Greenland counts as Denmark. Russia and Canada complete the list. Other Arctic countries (Iceland, Sweden, Finland) have no resident population.",
-		"source": "https://pbsg.npolar.no/en/status/status-table.html",
+		"source": "https://polarbearagreement.org/polar-bear-biology/population-distribution-and-trends",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -72,7 +72,7 @@
 			"VNM"
 		],
 		"note": "Asian elephants live wild in 13 range states. China has them only in southern Yunnan. Indonesia has them on Sumatra and Kalimantan, and Malaysia on the peninsula and in Sabah. Populations in Bangladesh, Cambodia, Laos and Viet Nam are small, but they still count. African elephants do not count.",
-		"source": "https://www.worldwildlife.org/species/asian-elephant",
+		"source": "https://en.wikipedia.org/wiki/Asian_elephant",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -147,7 +147,7 @@
 			"NPL"
 		],
 		"note": "The red panda lives wild in five countries: Bhutan, China (Sichuan, Yunnan and Tibet), India (Sikkim, West Bengal, Arunachal Pradesh and Meghalaya), Myanmar and Nepal. Some older sources list Laos, but there is no confirmed record there. The giant panda is a different animal and lives only in China.",
-		"source": "https://www.iucnredlist.org/search?query=Ailurus%20fulgens",
+		"source": "https://en.wikipedia.org/wiki/Red_panda",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -168,8 +168,8 @@
 			"RWA",
 			"UGA"
 		],
-		"note": "Counts the western gorilla (western lowland and Cross River) and the eastern gorilla (mountain and Grauer's). Western: Angola (Cabinda), Cameroon, Central African Republic, Republic of the Congo, Equatorial Guinea, Gabon, Nigeria. Eastern: DR Congo, Rwanda, Uganda. DR Congo also counts for its small western lowland population. Check Angola against the IUCN range before approval.",
-		"source": "https://www.iucnredlist.org/search?query=gorilla",
+		"note": "Counts the western gorilla (western lowland and Cross River) and the eastern gorilla (mountain and Grauer's). Western: Angola (Cabinda), Cameroon, Central African Republic, Republic of the Congo, Equatorial Guinea, Gabon, Nigeria. Eastern: DR Congo, Rwanda, Uganda. DR Congo also counts for its small western lowland population. Angola counts for its Cabinda exclave.",
+		"source": "https://en.wikipedia.org/wiki/Gorilla",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},

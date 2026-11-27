@@ -152,7 +152,7 @@
 			"MDA",
 			"UKR"
 		],
-		"note": "UNESCO listed the Struve Geodetic Arc in 2005. It is a chain of 34 survey points from Norway to the Black Sea. The points are in 10 countries. Russia is one of them, and the status of the points in Ukraine does not change the country.",
+		"note": "UNESCO listed the Struve Geodetic Arc in 2005. It is a chain of 34 survey points from Norway to the Black Sea. The points are in 10 countries.",
 		"source": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc",
 		"asOf": "",
 		"status": "draft"
@@ -187,7 +187,7 @@
 			"CHN",
 			"DNK"
 		],
-		"note": "The list uses completed suspension bridges ranked by main span, as in the Wikipedia list (data of October 2025). Ranks 1 to 10 are in Turkey (1915 Canakkale, Osman Gazi), Japan (Akashi Kaikyo), China (6 bridges) and Denmark (Great Belt, 8th). South Korea (Yi Sun-sin, 11th) does not count. Bridges that are under construction do not count.",
+		"note": "The list uses completed suspension bridges ranked by main span, as of November 2026. The 10 longest are in Turkey (1915 Canakkale Bridge), Japan (Akashi Kaikyo Bridge), China (several bridges) and Denmark (Great Belt Bridge). Yi Sun-sin Bridge in South Korea (1,545 m) is just outside the top 10, so South Korea does not count. Bridges under construction do not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
 		"asOf": "2026-11-27",
 		"status": "draft"

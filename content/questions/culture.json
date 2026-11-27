@@ -39,14 +39,15 @@
 		"id": "culture-union-jack-flags",
 		"category": "culture",
 		"difficulty": 1,
-		"prompt": "Pick countries whose flag has the Union Jack in the top corner",
+		"prompt": "Pick countries whose national flag includes the Union Jack",
 		"answers": [
 			"AUS",
 			"NZL",
 			"FJI",
-			"TUV"
+			"TUV",
+			"GBR"
 		],
-		"note": "The Union Jack must be in the canton (top corner near the pole) of the national flag. The United Kingdom does not count, because its flag is the Union Jack and not a flag with a Union Jack in a corner. Flags of territories, such as Bermuda, do not count. The Cook Islands and Niue are not in the 197 countries. The Tuvalu flag removed the Union Jack in 1996 and put it back in 1997.",
+		"note": "The national flag must include the Union Jack. The flag of the United Kingdom is the Union Jack, so it counts. Australia, New Zealand, Fiji and Tuvalu have it in the top corner. Flags of territories, such as Bermuda, do not add a country. The Cook Islands and Niue are not in the 197 countries. The Tuvalu flag removed the Union Jack in 1996 and put it back in 1997.",
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_with_the_Union_Jack_displayed_on_their_flag",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -67,8 +68,8 @@
 			"TLS",
 			"GNQ"
 		],
-		"note": "These are the 9 member states of the Community of Portuguese Language Countries. Portuguese is an official language in the law of each one. Equatorial Guinea added Portuguese as a third official language in 2011 and East Timor has Tetum and Portuguese in its constitution. Macau is a region of China, and China does not count.",
-		"source": "https://en.wikipedia.org/wiki/Community_of_Portuguese_Language_Countries",
+		"note": "These are the 9 member states of the Community of Portuguese Language Countries. Portuguese is an official language in each one. In Guinea-Bissau and Sao Tome and Principe, no law names it, but it is the language of the government and the courts. Equatorial Guinea added Portuguese to its constitution as a third official language. East Timor has Tetum and Portuguese in its constitution. Macau is a region of China, and China does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Portuguese_is_an_official_language",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -158,7 +159,7 @@
 		"id": "culture-dinar-currencies",
 		"category": "culture",
 		"difficulty": 3,
-		"prompt": "Pick countries whose national currency is called the dinar",
+		"prompt": "Pick countries whose national currency is called the dinar or the denar",
 		"answers": [
 			"DZA",
 			"BHR",
@@ -167,9 +168,10 @@
 			"KWT",
 			"LBY",
 			"SRB",
-			"TUN"
+			"TUN",
+			"MKD"
 		],
-		"note": "The national currency in use now must be called the dinar. The Macedonian denar has a different name, so North Macedonia does not count. The Arab Accounting Dinar is not a national currency. Sudan, Yemen and Bosnia used a dinar in the past. They use other currencies now.",
+		"note": "The national currency in use now must be called the dinar, or the denar in North Macedonia. Both names come from the Roman denarius. The Arab Accounting Dinar is not a national currency. Sudan, Yemen and Bosnia and Herzegovina used a dinar in the past, and use other currencies now. Kosovo uses the euro.",
 		"source": "https://en.wikipedia.org/wiki/Dinar",
 		"asOf": "2026-11-27",
 		"status": "draft"
@@ -178,7 +180,7 @@
 		"id": "culture-oscar-international-feature",
 		"category": "culture",
 		"difficulty": 3,
-		"prompt": "Pick countries that have won the Oscar for Best International Feature since 2001",
+		"prompt": "Pick countries that won Best International Feature at the 2001 to 2026 Oscars",
 		"answers": [
 			"TWN",
 			"BIH",

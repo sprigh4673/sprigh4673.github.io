@@ -25,8 +25,8 @@
 			"CHN",
 			"BRA"
 		],
-		"note": "Counts the host country of each Games held up to Tokyo 2020 (held in 2021) and Paris 2024. Cancelled Games (1916, 1940, 1944), the 1906 Intercalated Games and future Games (2028 and later) do not count. The 1956 horse events in Sweden count for Sweden. Munich 1972 and Berlin 1936 count as Germany. Moscow 1980 was in the Soviet Union and counts as Russia. London counts as the United Kingdom.",
-		"source": "https://www.olympics.com/en/olympic-games",
+		"note": "Counts the country of the host city of each Games held up to Paris 2024. Events held in another city (for example the 1956 horse events in Stockholm and the 1980 sailing in Tallinn) do not add a country. Cancelled Games (1916, 1940, 1944), the 1906 Intercalated Games and future Games (2028 and later) do not count. Munich 1972 and Berlin 1936 count as Germany. Moscow 1980 was in the Soviet Union and counts as Russia. London counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -45,8 +45,8 @@
 			"GBR",
 			"ESP"
 		],
-		"note": "Counts all finals from 1930 to 2026. Spain won the 2026 final (1-0 after extra time against Argentina). West Germany won in 1954, 1974 and 1990, and counts as Germany. England won in 1966 and counts as the United Kingdom.",
-		"source": "https://www.fifa.com/en/tournaments/mens/worldcup",
+		"note": "Counts all finals from 1930 to 2026. Spain won in 2010 and 2026. West Germany won in 1954, 1974 and 1990, and counts as Germany. England won in 1966 and counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -77,7 +77,7 @@
 			"CAN"
 		],
 		"note": "Counts the host of each tournament from 1930 to 2026. Joint hosts all count: South Korea and Japan in 2002, and Canada, Mexico and the United States in 2026. England hosted in 1966 and counts as the United Kingdom. West Germany hosted in 1974 and counts as Germany. Future tournaments (2030 and later) do not count.",
-		"source": "https://www.fifa.com/en/tournaments/mens/worldcup",
+		"source": "https://en.wikipedia.org/wiki/FIFA_World_Cup_hosts",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -102,7 +102,7 @@
 			"CHN"
 		],
 		"note": "Counts the host country of each Games from 1924 to Milan Cortina 2026 (held in February 2026). Sarajevo 1984 was in Yugoslavia and counts as Bosnia and Herzegovina. Garmisch-Partenkirchen 1936 counts as Germany. Cancelled Games (1940, 1944) and future Games (2030 and later) do not count.",
-		"source": "https://www.olympics.com/en/olympic-games",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -135,7 +135,7 @@
 			"ESP"
 		],
 		"note": "Counts all editions from 1991 to 2023. The United States won in 1991, 1999, 2015 and 2019. Norway won in 1995. Germany won in 2003 and 2007. Japan won in 2011. Spain won in 2023. The 2027 edition is not played yet.",
-		"source": "https://www.fifa.com/en/tournaments/womens/womensworldcup",
+		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_Women%27s_World_Cup_finals",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
@@ -155,7 +155,7 @@
 			"NZL"
 		],
 		"note": "Counts the host of each edition from 1991 to 2023: China (1991, 2007), Sweden (1995), the United States (1999, 2003), Germany (2011), Canada (2015), France (2019), and Australia with New Zealand (2023). Joint hosts both count. Brazil will host in 2027, which is in the future, so it does not count.",
-		"source": "https://www.fifa.com/en/tournaments/womens/womensworldcup",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Women%27s_World_Cup",
 		"asOf": "2026-11-27",
 		"status": "draft"
 	},
