@@ -75,6 +75,14 @@ describe('drawMap', () => {
 		expect(shape('RUS')?.dot).toBeUndefined();
 	});
 
+	it('draws only path parts that cover an area, and drops shapes that show nothing', () => {
+		const points = (/** @type {string} */ part) => new Set(part.match(/[\d.-]+,[\d.-]+/g)).size;
+		const flat = map.shapes.filter((s) => s.d?.split(/(?=M)/).some((part) => points(part) < 3));
+		expect(flat.map((s) => s.name ?? s.code)).toEqual([]);
+		expect(map.shapes.filter((s) => !s.d && !s.dot)).toEqual([]);
+		expect(map.shapes.find((s) => s.name === 'Bermuda')).toBeUndefined();
+	});
+
 	it('fails on a country with no shape and no dot place', () => {
 		expect(() => drawMap(features, [...countries, { code: 'ZZZ' }])).toThrow(
 			'Country ZZZ has no shape'

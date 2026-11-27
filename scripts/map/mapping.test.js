@@ -22,10 +22,21 @@ describe('mapFeature', () => {
 		expect(mapFeature(f('N. Cyprus'), codes)).toEqual({ code: 'CYP' });
 	});
 
-	it('maps Western Sahara to no country', () => {
+	it('maps the Chagos Archipelago to Mauritius', () => {
+		expect(mapFeature(f('Br. Indian Ocean Ter.', '086'), codes)).toEqual({
+			code: 'MUS',
+			name: 'Chagos Archipelago'
+		});
+	});
+
+	it('maps Western Sahara and the Siachen Glacier to no country', () => {
 		expect(mapFeature(f('W. Sahara', '732'), codes)).toEqual({
 			code: null,
 			name: 'Western Sahara'
+		});
+		expect(mapFeature(f('Siachen Glacier'), codes)).toEqual({
+			code: null,
+			name: 'Siachen Glacier'
 		});
 	});
 

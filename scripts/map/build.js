@@ -97,9 +97,15 @@ export function drawMap(features, countries) {
 	const projection = geoNaturalEarth1().fitWidth(WIDTH, collection);
 	const path = geoPath(projection).digits(1);
 	const round = (/** @type {number} */ n) => Math.round(n * 10) / 10;
-	const shapes = features.map((f) => {
+	const shapes = features.flatMap((f) => {
 		/** @type {import('./mapping.js').Mapping & { d?: string, dot?: number[] }} */
-		const shape = { ...f.properties, d: path(f) };
+		const shape = { ...f.properties };
+		// A path part with fewer than 3 different points has no area, so it shows nothing.
+		const d = (path(f) ?? '')
+			.split(/(?=M)/)
+			.filter((part) => new Set(part.match(/[\d.-]+,[\d.-]+/g)).size >= 3)
+			.join('');
+		if (d) shape.d = d;
 		if (shape.code && !shape.name) {
 			const largest = f.geometry.coordinates
 				.map((coordinates) => ({ type: 'Polygon', coordinates }))
@@ -107,7 +113,7 @@ export function drawMap(features, countries) {
 			const [[x0, y0], [x1, y1]] = path.bounds(largest);
 			if (Math.max(x1 - x0, y1 - y0) < DOT_SIZE) shape.dot = path.centroid(largest).map(round);
 		}
-		return shape;
+		return shape.d || shape.dot ? [shape] : [];
 	});
 	for (const { properties, geometry } of missing) {
 		shapes.push({ ...properties, dot: path.centroid(geometry).map(round) });
