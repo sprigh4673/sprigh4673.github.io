@@ -1,21 +1,19 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { loadContent } from './load.js';
 import { planSchedule } from './schedule.js';
-import { validateQuestions } from './validate.js';
+import { validateContent } from './validate.js';
 
-const FILE = 'content/schedule.json';
-const { countries, questions } = loadContent('content');
-const errors = validateQuestions(questions, new Set(countries.map((c) => c.code)));
+const content = loadContent('content');
+const errors = validateContent(content);
 if (errors.length) {
 	for (const error of errors) console.error(error);
 	console.error('Fix these errors first. Run npm run content:check.');
 	process.exit(1);
 }
 
-const schedule = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : [];
 const today = new Date().toISOString().slice(0, 10);
-const plan = planSchedule({ schedule, questions, today });
-writeFileSync(FILE, `${JSON.stringify(plan.schedule, null, '\t')}\n`);
+const plan = planSchedule({ schedule: content.schedule, questions: content.questions, today });
+writeFileSync('content/schedule.json', `${JSON.stringify(plan.schedule, null, '\t')}\n`);
 
 const range = plan.added.length
 	? ` (${plan.added[0].date} to ${plan.added[plan.added.length - 1].date})`

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateQuestions } from './validate.js';
+import { validateContent, validateQuestions, validateSchedule } from './validate.js';
 
 const codes = new Set(['FRA', 'DEU', 'ITA', 'ESP', 'PRT', 'GBR']);
 
@@ -93,6 +93,70 @@ describe('validateQuestions', () => {
 	it('rejects answers that are not a list', () => {
 		expect(validateQuestions([question({ answers: 'FRA' })], codes)).toEqual([
 			'food-test: answers must be a list'
+		]);
+	});
+});
+
+describe('validateSchedule', () => {
+	const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].map((id) =>
+		question({ id, prompt: id, status: 'approved' })
+	);
+	/** @param {Partial<import('./schedule.js').Day>} [changes] */
+	const day = (changes = {}) => ({ date: '2026-12-01', number: 1, questions: ['q1', 'q2', 'q3'], ...changes });
+	const day2 = day({ date: '2026-12-02', number: 2, questions: ['q4', 'q5', 'q6'] });
+
+	it('accepts a valid schedule', () => {
+		expect(validateSchedule([day(), day2], questions)).toEqual([]);
+	});
+
+	it('rejects a day that does not have exactly 3 questions', () => {
+		expect(validateSchedule([day({ questions: ['q1', 'q2'] })], questions)).toEqual([
+			'2026-12-01: needs 3 questions, has 2'
+		]);
+	});
+
+	it('rejects a question that does not exist or is not approved', () => {
+		const withDraft = [...questions, question({ id: 'q7', prompt: 'q7', status: 'draft' })];
+		expect(validateSchedule([day({ questions: ['q1', 'q2', 'q9'] })], questions)).toEqual([
+			'2026-12-01: question q9 does not exist'
+		]);
+		expect(validateSchedule([day({ questions: ['q1', 'q2', 'q7'] })], withDraft)).toEqual([
+			'2026-12-01: question q7 is not approved'
+		]);
+	});
+
+	it('rejects a question that is used twice', () => {
+		expect(validateSchedule([day(), { ...day2, questions: ['q4', 'q5', 'q1'] }], questions)).toEqual([
+			'2026-12-02: question q1 is used twice'
+		]);
+	});
+
+	it('rejects a date or a number that is not valid or is used twice', () => {
+		expect(validateSchedule([day({ date: '1 Dec' })], questions)).toEqual(['1 Dec: date must be YYYY-MM-DD']);
+		expect(validateSchedule([day({ number: 0 })], questions)).toEqual([
+			'2026-12-01: number must be a whole number above 0'
+		]);
+		expect(validateSchedule([day(), { ...day2, date: '2026-12-01' }], questions)).toEqual([
+			'2026-12-01: date is used twice'
+		]);
+		expect(validateSchedule([day(), { ...day2, number: 1 }], questions)).toEqual([
+			'2026-12-02: number 1 is used twice'
+		]);
+	});
+});
+
+describe('validateContent', () => {
+	it('checks the questions and the schedule', () => {
+		const content = {
+			countries: [{ code: 'FRA', name: 'France', aliases: [] }],
+			questions: [question({ answers: ['FRA'] })],
+			schedule: [{ date: '2026-12-01', number: 1, questions: ['food-test', 'x', 'y'] }]
+		};
+		expect(validateContent(content)).toEqual([
+			'food-test: needs 4 to 20 answers, has 1',
+			'2026-12-01: question food-test is not approved',
+			'2026-12-01: question x does not exist',
+			'2026-12-01: question y does not exist'
 		]);
 	});
 });

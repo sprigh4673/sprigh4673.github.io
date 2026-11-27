@@ -14,7 +14,7 @@ function readJson(path) {
 }
 
 /**
- * Reads content/countries.json and every file in content/questions/.
+ * Reads content/countries.json, every file in content/questions/ and content/schedule.json.
  * @param {string} dir The content folder.
  */
 export function loadContent(dir) {
@@ -31,5 +31,9 @@ export function loadContent(dir) {
 		if (!Array.isArray(list)) throw new Error(`${path}: must be a list of questions`);
 		return list;
 	});
-	return { countries, questions };
+	const schedulePath = join(dir, 'schedule.json');
+	/** @type {import('./schedule.js').Day[]} */
+	const schedule = existsSync(schedulePath) ? readJson(schedulePath) : [];
+	if (!Array.isArray(schedule)) throw new Error(`${schedulePath}: must be a list of days`);
+	return { countries, questions, schedule };
 }

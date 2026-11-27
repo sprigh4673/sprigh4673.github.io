@@ -45,3 +45,49 @@ export function validateQuestions(questions, countryCodes) {
 	}
 	return errors;
 }
+
+/**
+ * Checks content/schedule.json against the questions.
+ * @param {import('./schedule.js').Day[]} schedule
+ * @param {Question[]} questions
+ * @returns {string[]} One message for each problem. Empty when the schedule passes.
+ */
+export function validateSchedule(schedule, questions) {
+	/** @type {string[]} */
+	const errors = [];
+	const byId = new Map(questions.map((q) => [q.id, q]));
+	const dates = new Set();
+	const numbers = new Set();
+	const used = new Set();
+	for (const day of schedule) {
+		const fail = (/** @type {string} */ message) => errors.push(`${day.date}: ${message}`);
+		if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date)) fail('date must be YYYY-MM-DD');
+		else if (dates.has(day.date)) fail('date is used twice');
+		dates.add(day.date);
+		if (!Number.isInteger(day.number) || day.number < 1) fail('number must be a whole number above 0');
+		else if (numbers.has(day.number)) fail(`number ${day.number} is used twice`);
+		numbers.add(day.number);
+		const ids = Array.isArray(day.questions) ? day.questions : [];
+		if (ids.length !== 3) fail(`needs 3 questions, has ${ids.length}`);
+		for (const id of ids) {
+			const q = byId.get(id);
+			if (!q) fail(`question ${id} does not exist`);
+			else if (q.status !== 'approved') fail(`question ${id} is not approved`);
+			if (used.has(id)) fail(`question ${id} is used twice`);
+			used.add(id);
+		}
+	}
+	return errors;
+}
+
+/**
+ * All content rules: the questions and the schedule.
+ * @param {{ countries: { code: string }[], questions: Question[], schedule: import('./schedule.js').Day[] }} content
+ * @returns {string[]}
+ */
+export function validateContent({ countries, questions, schedule }) {
+	return [
+		...validateQuestions(questions, new Set(countries.map((c) => c.code))),
+		...validateSchedule(schedule, questions)
+	];
+}
