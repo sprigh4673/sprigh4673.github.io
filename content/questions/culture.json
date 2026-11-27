@@ -154,5 +154,48 @@
 		"source": "https://en.wikipedia.org/wiki/CFA_franc",
 		"asOf": "2026-11-27",
 		"status": "draft"
+	},
+	{
+		"id": "culture-eurovision-multiple-winners",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that have won the Eurovision Song Contest at least 3 times",
+		"answers": [
+			"IRL",
+			"SWE",
+			"FRA",
+			"LUX",
+			"NLD",
+			"GBR",
+			"ISR",
+			"AUT",
+			"DNK",
+			"ITA",
+			"NOR",
+			"CHE",
+			"UKR"
+		],
+		"note": "The list counts wins up to the 2026 contest, which Bulgaria won. The cut-off is 3 wins. Germany and Spain have 2 wins each, so they do not count. Austria, Denmark, Italy, Norway, Switzerland and Ukraine have exactly 3 wins. The 1969 contest had 4 winners, and each one gets a win. The 1989 win of Yugoslavia goes to no country in the game.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "culture-nobel-literature-spanish",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries with a Nobel Literature winner who wrote in Spanish",
+		"answers": [
+			"ESP",
+			"CHL",
+			"GTM",
+			"COL",
+			"MEX",
+			"PER"
+		],
+		"note": "The Nobel Prize in Literature has 11 laureates who wrote in Spanish, from 1904 to 2010: Spain (5), Chile (Mistral, Neruda), Guatemala (Asturias), Colombia (Garcia Marquez), Mexico (Paz) and Peru (Vargas Llosa). Vargas Llosa is Peruvian and Spanish, and Spain is already in the list. Argentina has no laureate. The 2026 laureate, Anne Carson, writes in English.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": "2026-11-27",
+		"status": "draft"
 	}
 ]

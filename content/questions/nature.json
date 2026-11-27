@@ -196,5 +196,26 @@
 		"source": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
 		"asOf": "",
 		"status": "draft"
+	},
+	{
+		"id": "nature-ten-largest-islands",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that own part of one of the 10 largest islands (not Australia)",
+		"answers": [
+			"DNK",
+			"IDN",
+			"PNG",
+			"BRN",
+			"MYS",
+			"MDG",
+			"CAN",
+			"JPN",
+			"GBR"
+		],
+		"note": "Ranks islands by area: Greenland, New Guinea, Borneo, Madagascar, Baffin, Sumatra, Honshu, Victoria, Great Britain, Ellesmere. Australia does not count, because it is a continent. Greenland counts as Denmark. Great Britain counts as the United Kingdom. New Guinea is shared by Indonesia and Papua New Guinea. Borneo is shared by Brunei, Indonesia and Malaysia. Sulawesi is eleventh and does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+		"asOf": "",
+		"status": "draft"
 	}
 ]

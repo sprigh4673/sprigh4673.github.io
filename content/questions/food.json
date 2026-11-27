@@ -161,5 +161,23 @@
 		"source": "https://www.fao.org/faostat/en/data/QCL",
 		"asOf": "2026-11-27",
 		"status": "draft"
+	},
+	{
+		"id": "food-bocuse-dor-winners",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick countries that have won gold at the Bocuse d'Or world final",
+		"answers": [
+			"FRA",
+			"NOR",
+			"DNK",
+			"SWE",
+			"USA",
+			"LUX"
+		],
+		"note": "Counts the gold medal team of each Bocuse d'Or from the first final in 1987 to the 2025 final. Winners: France (nine times, last in 2025), Norway (1993, 1999, 2003, 2009, 2015), Denmark (2011, 2019, 2023), Sweden (1997), the United States (2017) and Luxembourg (1989). Silver and bronze medals do not count, so Belgium, Germany, Iceland and others are not answers. The continental contests (Bocuse d'Or Europe, Asia-Pacific and Americas) do not count. The next world final is in 2027.",
+		"source": "https://en.wikipedia.org/wiki/Bocuse_d%27Or",
+		"asOf": "2026-11-27",
+		"status": "draft"
 	}
 ]

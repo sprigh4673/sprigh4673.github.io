@@ -172,5 +172,37 @@
 		"source": "https://en.wikipedia.org/wiki/Gorilla",
 		"asOf": "2026-11-27",
 		"status": "draft"
+	},
+	{
+		"id": "animals-mandrill-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild mandrills live",
+		"answers": [
+			"CMR",
+			"GNQ",
+			"GAB",
+			"COG"
+		],
+		"note": "The mandrill lives only in the rainforests of west-central Africa, in four countries: Cameroon, Equatorial Guinea, Gabon and the Republic of the Congo. The Republic of the Congo counts as COG, not DR Congo. The drill (a close relative) lives in Nigeria and Cameroon and does not count here.",
+		"source": "https://en.wikipedia.org/wiki/Mandrill",
+		"asOf": "2026-11-27",
+		"status": "draft"
+	},
+	{
+		"id": "animals-andean-flamingo-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild Andean flamingos live",
+		"answers": [
+			"ARG",
+			"BOL",
+			"CHL",
+			"PER"
+		],
+		"note": "The Andean flamingo (Phoenicoparrus andinus) lives on the high-altitude salt lakes of the Andes in four countries: Argentina, Bolivia, Chile and Peru. Rare single birds seen elsewhere (vagrants) do not count. The Chilean flamingo and James's flamingo are other species. James's flamingo uses the same four countries, so the answer is the same for it.",
+		"source": "https://en.wikipedia.org/wiki/Andean_flamingo",
+		"asOf": "2026-11-27",
+		"status": "draft"
 	}
 ]

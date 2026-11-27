@@ -181,5 +181,25 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
 		"asOf": "2026-11-27",
 		"status": "draft"
+	},
+	{
+		"id": "sports-copa-america-winners",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that have won the men's Copa America football tournament",
+		"answers": [
+			"ARG",
+			"BRA",
+			"URY",
+			"CHL",
+			"PRY",
+			"PER",
+			"COL",
+			"BOL"
+		],
+		"note": "Counts all editions of the South American championship, from 1916 to 2024 (Argentina won in 2024). Ecuador and Venezuela have never won. No guest team from outside South America has won it. The next edition (2028) is not played yet.",
+		"source": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
+		"asOf": "2026-11-27",
+		"status": "draft"
 	}
 ]
