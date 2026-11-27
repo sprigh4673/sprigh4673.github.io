@@ -1,12 +1,44 @@
 /**
  * Writes the content to the database. Call it inside a transaction.
- * A puzzle day that has plays must stay the same. The schedule replaces all other puzzle days.
+ * A puzzle day that has plays must stay the same, and so must the answers of its questions.
+ * The schedule replaces all other puzzle days.
  * @param {import('postgres').TransactionSql} tx
  * @param {{ countries: { code: string, name: string }[], questions: import('./validate.js').Question[],
  *   schedule: import('./schedule.js').Day[] }} content
  * @returns {Promise<{ countries: number, questions: number, puzzles: number }>}
  */
 export async function uploadContent(tx, { countries, questions, schedule }) {
+	const played = await tx`
+		select date::text as date, number, question_ids from private.puzzles z
+		where exists (select 1 from private.plays p where p.date = z.date)`;
+
+	const byDate = new Map(schedule.map((day) => [day.date, day]));
+	const changedDays = played
+		.filter((old) => {
+			const day = byDate.get(old.date);
+			return !day || day.number !== old.number || day.questions.join() !== old.question_ids.join();
+		})
+		.map((old) => old.date);
+	if (changedDays.length) {
+		throw new Error(
+			`These puzzle days have plays, so the schedule must keep them the same: ${changedDays.join(', ')}`
+		);
+	}
+
+	const playedIds = played.flatMap((old) => old.question_ids);
+	const stored = playedIds.length
+		? await tx`select id, answers from private.questions where id = any(${playedIds})`
+		: [];
+	/** @param {string[]} answers */
+	const key = (answers) => [...answers].sort().join();
+	const newAnswers = new Map(questions.map((q) => [q.id, key(q.answers)]));
+	const changedQuestions = stored.filter((row) => newAnswers.get(row.id) !== key(row.answers)).map((row) => row.id);
+	if (changedQuestions.length) {
+		throw new Error(
+			`These questions are in puzzle days that have plays, so their answers must stay the same: ${changedQuestions.join(', ')}`
+		);
+	}
+
 	if (countries.length) {
 		await tx`
 			insert into public.countries ${tx(countries.map(({ code, name }) => ({ code, name })))}
@@ -30,17 +62,6 @@ export async function uploadContent(tx, { countries, questions, schedule }) {
 				category = excluded.category, difficulty = excluded.difficulty, prompt = excluded.prompt,
 				answers = excluded.answers, note = excluded.note, source = excluded.source,
 				as_of = excluded.as_of, status = excluded.status`;
-	}
-
-	const played = await tx`
-		select date::text as date, number, question_ids from private.puzzles z
-		where exists (select 1 from private.plays p where p.date = z.date)`;
-	const byDate = new Map(schedule.map((day) => [day.date, day]));
-	for (const old of played) {
-		const day = byDate.get(old.date);
-		if (!day || day.number !== old.number || day.questions.join() !== old.question_ids.join()) {
-			throw new Error(`${old.date} has plays, so the schedule must keep it the same`);
-		}
 	}
 
 	await tx`delete from private.puzzles z where not exists (select 1 from private.plays p where p.date = z.date)`;

@@ -91,10 +91,33 @@ describe('uploadContent', () => {
 
 			const changed = [{ ...schedule[0], questions: ['q1', 'q3', 'q2'] }, schedule[1]];
 			await expect(uploadContent(tx, { countries, questions, schedule: changed })).rejects.toThrow(
-				'2026-12-01 has plays, so the schedule must keep it the same'
+				'These puzzle days have plays, so the schedule must keep them the same: 2026-12-01'
 			);
 			await expect(uploadContent(tx, { countries, questions, schedule: [schedule[1]] })).rejects.toThrow(
-				'2026-12-01 has plays, so the schedule must keep it the same'
+				'These puzzle days have plays, so the schedule must keep them the same: 2026-12-01'
+			);
+		}));
+
+	it('refuses to change the answers of a question in a puzzle day that has plays', () =>
+		inRollback(async (tx) => {
+			await uploadContent(tx, { countries, questions, schedule });
+			const [user] = await tx`insert into auth.users (id) values (gen_random_uuid()) returning id`;
+			await tx`
+				insert into private.plays (user_id, date, question, picks, results, score)
+				values (${user.id}, '2026-12-01', 1, ${['FRA']}, ${[true]}, 100)`;
+
+			// A new note and the same answers in a new order are allowed.
+			const edited = questions.map((q) =>
+				q.id === 'q1' ? { ...q, note: 'A better note', answers: [...q.answers].reverse() } : q
+			);
+			await uploadContent(tx, { countries, questions: edited, schedule });
+			expect([...(await tx`select note from private.questions where id = 'q1'`)]).toEqual([
+				{ note: 'A better note' }
+			]);
+
+			const changed = questions.map((q) => (q.id === 'q2' ? { ...q, answers: ['FRA', 'DEU', 'ITA', 'PRT'] } : q));
+			await expect(uploadContent(tx, { countries, questions: changed, schedule })).rejects.toThrow(
+				'These questions are in puzzle days that have plays, so their answers must stay the same: q2'
 			);
 		}));
 });
