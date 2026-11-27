@@ -542,6 +542,8 @@ describe('searchCountries', () => {
 		expect(codes('niger')).toEqual(['NER', 'NGA']);
 		expect(codes('guinea')).toEqual(['GIN', 'GNB', 'GNQ', 'PNG']);
 		expect(codes('sudan')).toEqual(['SDN', 'SSD']);
+		expect(codes('korea')).toEqual(['KOR', 'PRK']);
+		expect(codes('congo')).toEqual(['COG', 'COD']);
 	});
 
 	it('gives every country as the first result for its own name', () => {
