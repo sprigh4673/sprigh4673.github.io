@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { readDebug } from './debug';
+
+describe('readDebug', () => {
+	it('keeps the stored value when the address has no debug parameter', () => {
+		expect(readDebug('', true)).toBe(true);
+		expect(readDebug('?x=1', false)).toBe(false);
+	});
+	it('turns debug mode on for ?debug with any value except off', () => {
+		expect(readDebug('?debug', false)).toBe(true);
+		expect(readDebug('?debug=1', false)).toBe(true);
+	});
+	it('turns debug mode off for ?debug=off', () => {
+		expect(readDebug('?debug=off', true)).toBe(false);
+	});
+});
