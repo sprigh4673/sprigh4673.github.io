@@ -35,10 +35,10 @@ Each push to `main` starts `.github/workflows/publish.yml`. The workflow runs al
 
 The workflow does not change the live database. Before you push a change that needs a new migration or new content, do these steps:
 
-1. Make sure that `DATABASE_URL` in `.env` is the session pooler connection string of the live project. See `.env.example`.
+1. Make sure that `DATABASE_URL` in `.env` is the session pooler connection string of the live project, with no quotes. See `.env.example`.
 2. Look at the migrations that are not in the live database yet: `npx supabase db push --dry-run --db-url "$(grep '^DATABASE_URL=' .env | cut -d= -f2-)"`.
 3. Apply them: run the same command without `--dry-run`.
-4. Write the content: `npm run content:upload`. It reads `DATABASE_URL` from `.env`.
+4. Write the content: `env -u DATABASE_URL npm run content:upload`. Then the script reads `DATABASE_URL` from `.env`, and not from the shell.
 
 Never run the tests against the live project.
 

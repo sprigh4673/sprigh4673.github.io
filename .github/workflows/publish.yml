@@ -24,6 +24,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The build accepts empty values. This step stops a site with no live project or with a secret key.
+      - name: Check the repository variables
+        run: |
+          case "$PUBLIC_SUPABASE_URL" in
+            https://*) ;;
+            *) echo "::error::Set the repository variable PUBLIC_SUPABASE_URL to the https URL of the live project."; exit 1 ;;
+          esac
+          case "$PUBLIC_SUPABASE_PUBLISHABLE_KEY" in
+            sb_publishable_?*) ;;
+            *) echo "::error::Set the repository variable PUBLIC_SUPABASE_PUBLISHABLE_KEY to the publishable key (sb_publishable_...)."; exit 1 ;;
+          esac
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22

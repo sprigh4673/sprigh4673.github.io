@@ -22,7 +22,7 @@
 
 ## Decisions in this plan
 
-1. Before the first push, a rewrite of the local history removed a local folder path with the owner's name from the plan documents (`git filter-repo --replace-text`). Each commit got a new hash. The local ref `refs/backup/pre-publish` keeps the old history.
+1. Before the first push, a rewrite of the local history removed an absolute local folder path from the plan documents (`git filter-repo --replace-text`). Each commit got a new hash. The local ref `refs/backup/pre-publish` keeps the old history.
 2. One workflow, `.github/workflows/publish.yml`, has 2 jobs. The `build` job runs all the checks and the build. The `deploy` job publishes the site, and it starts only when the `build` job passes.
 3. The workflow pins each action to a full commit hash. A comment gives the version.
 4. The workflow starts only the database, sign-in (`gotrue`), PostgREST and Kong. The tests need no other service.
@@ -35,8 +35,8 @@
 ## Task 1: Remove the local folder path from the history (done)
 
 - [x] Make a bundle of all refs and the ref `refs/backup/pre-publish`.
-- [x] Replace `/run/media/<owner>/Work/Projects/wunderlost` with `/path/to/wunderlost` in all of `main` with `git filter-repo --replace-text --refs main`.
-- [x] Check that no commit on `main` has the owner's name, and that every commit has the author `Wunderlost <wunderlost-game@users.noreply.github.com>`.
+- [x] Replace the absolute local path of the repository with `/path/to/wunderlost` in all of `main` with `git filter-repo --replace-text --refs main`.
+- [x] Check that no commit on `main` has the old path, and that every commit has the author `Wunderlost <wunderlost-game@users.noreply.github.com>`.
 - [x] Change the 10 commit hashes in the plan documents to the new hashes (commit `836fb02`).
 
 ## Task 2: The workflow (done)
@@ -128,7 +128,15 @@ The controller cannot do these steps. They need the owner's accounts.
   git push -u origin main
   ```
 
-- [ ] **Step 6: Watch the run.** Run `gh run watch -R wunderlost-game/wunderlost-game.github.io --exit-status`. Both jobs must pass.
+  If the push account has no SSH key, use `https://github.com/wunderlost-game/wunderlost-game.github.io.git` and run `gh auth setup-git` first.
+- [ ] **Step 6: Watch the run.** `gh run watch` needs a run id when no one can choose a run interactively. The run can take a few seconds to show. Run:
+
+  ```bash
+  R=wunderlost-game/wunderlost-game.github.io
+  gh run watch "$(gh run list -R $R -L 1 --json databaseId -q '.[0].databaseId')" -R $R --exit-status
+  ```
+
+  Both jobs must pass.
 
 ## Task 7: The check on the live site
 
@@ -136,6 +144,15 @@ The controller cannot do these steps. They need the owner's accounts.
 - [ ] **Step 2: Roadmap note 2.** Open `/play/` with the trailing slash. The page must work. GitHub Pages sends status 404 for the fallback page, and this is expected.
 - [ ] **Step 3: Roadmap note 12.** In the network panel, look for failed requests to Supabase. There must be none.
 - [ ] **Step 4: Other pages.** Open "How to play" and "Privacy".
+
+## Changes after the review
+
+An independent review of Tasks 1 to 3 found these points:
+
+1. The build accepts empty `PUBLIC_` values, so a missing repository variable gave a broken site with no failed step. The workflow now stops at the start unless the URL starts with `https://` and the key starts with `sb_publishable_`. This also stops a secret key that someone puts in the variable by mistake.
+2. `gh run watch` with no run id asks for a choice, and this fails in a session that cannot answer. Task 6, step 6 now gives the id.
+3. A `DATABASE_URL` in the shell wins over the value in `.env`. The README now runs the upload with `env -u DATABASE_URL`, so both live steps use `.env`.
+4. Task 6, step 5 now says what to do when the push account has no SSH key.
 
 ## Task 8: Record the launch
 
