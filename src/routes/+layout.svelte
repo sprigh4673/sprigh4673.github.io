@@ -4,9 +4,23 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
+	import { onMount } from 'svelte';
+	import { DEBUG_KEY, readDebug } from '#lib/game/debug';
+	import DebugBar from '#lib/ui/DebugBar.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	let debug = $state(false);
+
+	// Debug mode stays on for the browser tab. If storage fails, only the address counts.
+	onMount(() => {
+		try {
+			debug = readDebug(location.search, sessionStorage.getItem(DEBUG_KEY) === 'on');
+			sessionStorage.setItem(DEBUG_KEY, debug ? 'on' : 'off');
+		} catch {
+			debug = readDebug(location.search, false);
+		}
+	});
 </script>
 
 <svelte:head>
@@ -19,6 +33,7 @@
 	<footer class="muted">
 		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a>
 	</footer>
+	{#if debug}<DebugBar />{/if}
 </div>
 
 <style>
