@@ -1,0 +1,132 @@
+/* Field Sketchbook tokens (spec section 9.1). Every text colour meets 4.5:1 on paper. */
+:root {
+	--paper: #ffffff;
+	--ink: #2b4a6f;
+	--ink-muted: #56708c;
+	--accent: #b44f34;
+	--wash-land: #7fb7a4;
+	--wash-shadow: #9cc3e0;
+	--pick: #e07a5f;
+	--ok: #3f7f5f;
+	--bad: #b44f34;
+	--line: #c9d6e2;
+	--font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+	--font-body: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', sans-serif;
+	/* Slightly irregular, hand-drawn corners (spec section 9.2, item 3). */
+	--rough: 255px 15px 225px 15px / 15px 225px 15px 255px;
+	--rough-alt: 15px 225px 15px 255px / 255px 15px 225px 15px;
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: 1.15rem/1.45 var(--font-body);
+}
+
+h1,
+h2,
+.hand {
+	font-family: var(--font-hand);
+	font-weight: 700;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: 2.2rem;
+	margin: 0;
+}
+
+h2 {
+	font-size: 1.7rem;
+	margin: 1rem 0 0.3rem;
+}
+
+a {
+	color: var(--accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0.35rem 1.2rem;
+	border: 2px solid var(--ink);
+	border-radius: var(--rough);
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+	font-size: 1.2rem;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.button.primary {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.chip {
+	display: inline-block;
+	padding: 0.05rem 0.7rem;
+	border: 1.5px solid var(--accent);
+	border-radius: var(--rough-alt);
+	color: var(--accent);
+	font-size: 1rem;
+}
+
+.message {
+	margin: 0;
+	padding: 0.6rem 0.9rem;
+	border: 1.5px dashed var(--accent);
+	border-radius: var(--rough-alt);
+}
+
+.muted {
+	color: var(--ink-muted);
+}
+
+.ok {
+	color: var(--ok);
+}
+
+.bad {
+	color: var(--bad);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Animations stop when the device asks for reduced motion (spec section 9.3, item 5). */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
