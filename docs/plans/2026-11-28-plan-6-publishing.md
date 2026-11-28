@@ -51,45 +51,46 @@
 **Files:** Modify `README.md`.
 
 - [x] Say what the workflow does and which repository variables it reads.
-- [x] Give the steps for new migrations (`npx supabase db push --db-url ...`) and new content (`npm run content:upload`).
+- [x] Give the steps for new migrations (`npx supabase db push --remote ...`) and new content (`npm run content:upload`).
 
 ## Task 4: The owner's actions (spec section 14)
 
 The controller cannot do these steps. They need the owner's accounts.
 
-- [ ] **Step 1: GitHub organization.** Create the free organization `wunderlost-game`. Keep your membership private (this is the default).
-- [ ] **Step 2: GitHub CLI access.** New organizations limit OAuth apps. In the organization, open Settings > Third-party Access > OAuth app policy. Approve "GitHub CLI", or remove the limit.
-- [ ] **Step 3: Supabase project.** Create a free account and a project with the name `wunderlost`. Choose the region nearest to most players. Keep the Data API on. Keep the database password in your password manager.
-- [ ] **Step 4: Anonymous sign-ins.** In the project, open Authentication > Sign In / Providers. Turn on "Allow anonymous sign-ins".
-- [ ] **Step 5: CLI login.** Run `npx supabase login` in the repository root.
-- [ ] **Step 6: Connection string.** In the dashboard, open Connect > Session pooler. Put the string in `.env` as `DATABASE_URL`, with the real password. Follow `.env.example`. Keep the 2 local `PUBLIC_` lines in `.env` as they are. Do not paste the string in the chat.
+- [x] **Step 1: GitHub organization.** Create the free organization `wunderlost-game`. Keep your membership private (this is the default).
+- [x] **Step 2: GitHub CLI access.** New organizations limit OAuth apps. In the organization, open Settings > Third-party Access > OAuth app policy. Approve "GitHub CLI", or remove the limit.
+- [x] **Step 3: Supabase project.** Create a free account and a project with the name `wunderlost`. Choose the region nearest to most players. Keep the Data API on. Keep the database password in your password manager.
+- [ ] **Step 4: Anonymous sign-ins.** In the project, open Authentication > Sign In / Providers. Turn on "Allow anonymous sign-ins", and click "Save changes". The switch alone does not save the setting.
+  The controller checks it with `curl -s "$URL/auth/v1/settings" -H "apikey: $KEY" | jq .external.anonymous_users`. Expected: `true`.
+- [x] **Step 5: CLI login.** Run `npx supabase login` in the repository root.
+- [x] **Step 6: Connection string.** In the dashboard, open Connect > Session pooler. Put the string in `.env` as `DATABASE_URL`, with the real password. Follow `.env.example`. Keep the 2 local `PUBLIC_` lines in `.env` as they are. Do not paste the string in the chat.
 
 ## Task 5: The live database
 
 - [ ] **Step 1: The push account.** Ask the owner which account pushes (decision 8): the owner's own account, or a separate machine account.
-- [ ] **Step 2: Find the project.** Run `npx supabase projects list`. Note the reference id as `REF`.
-- [ ] **Step 3: Get the publishable key.** Print only the publishable key, never the secret keys:
+- [x] **Step 2: Find the project.** Run `npx supabase projects list`. Note the reference id as `REF`.
+- [x] **Step 3: Get the publishable key.** Print only the publishable key, never the secret keys:
 
   ```bash
   npx supabase projects api-keys --project-ref REF -o json | jq -r '.[] | select(.type == "publishable") | .api_key'
   ```
 
   If the JSON has other field names, look at the names only (`jq '.[0] | keys'`). Do not print the values.
-- [ ] **Step 4: Apply the migrations.** Run:
+- [x] **Step 4: Apply the migrations.** Run:
 
   ```bash
-  npx supabase db push --dry-run --db-url "$(grep '^DATABASE_URL=' .env | cut -d= -f2-)"
+  npx supabase db push --dry-run --remote "$(grep '^DATABASE_URL=' .env | cut -d= -f2-)"
   ```
 
-  Expected: the 4 migrations in `supabase/migrations/`. Then run the same command without `--dry-run`.
-- [ ] **Step 5: Exposed schemas (roadmap note 5).** With `URL=https://REF.supabase.co` and `KEY` = the publishable key, run:
+  Expected: the 4 migrations in `supabase/migrations/`. Then run the same command with `--yes` in place of `--dry-run`. The CLI changes a hosted database only with `--yes`.
+- [x] **Step 5: Exposed schemas (roadmap note 5).** With `URL=https://REF.supabase.co` and `KEY` = the publishable key, run:
 
   ```bash
   curl -s "$URL/rest/v1/countries?limit=1" -H "apikey: $KEY" -H "Accept-Profile: private"
   ```
 
   Expected: code `PGRST106` and the hint `Only the following schemas are exposed: public, graphql_public`.
-- [ ] **Step 6: No rollback on request (roadmap note 6).** Run:
+- [x] **Step 6: No rollback on request (roadmap note 6).** Run:
 
   ```bash
   curl -s -D - -o /dev/null "$URL/rest/v1/countries?limit=1" -H "apikey: $KEY" -H "Prefer: tx=rollback"
