@@ -20,6 +20,7 @@ Play at <https://wunderlost-game.github.io/>.
 | `npx supabase start` | Starts the full local Supabase stack (database, sign-in and API) for the game. |
 | `npm run test:api` | Runs the game API tests against the local stack. Needs `npx supabase start`, the local content and `.env`. |
 | `npm run content:upload` | Writes the content to the database in `DATABASE_URL`. See `.env.example`. |
+| `npm run debug:day -- <date>` | Debug mode, local database only: today's puzzle gets the questions of that day. "today" restores the real puzzle. |
 | `npm run map:build` | Makes `static/map/world.json` from the Natural Earth data. Run it after a change to `scripts/map/`. |
 
 ## Play locally
@@ -28,6 +29,13 @@ Play at <https://wunderlost-game.github.io/>.
 2. Write the content to the local database: `DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npm run content:upload`.
 3. Run `npx supabase status -o env`. Put `API_URL` and `PUBLISHABLE_KEY` in `.env` as `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY`. See `.env.example`. `npm test`, `npm run build` and `npm run dev` need these 2 values.
 4. Start the site: `npm run dev`.
+
+## Debug mode
+
+Add `?debug` to the address of any page, for example `https://wunderlost-game.github.io/?debug`. A debug bar then shows under the page, in this browser tab only. Open a page with `?debug=off` to remove it.
+
+- **New player** forgets the player of this browser and loads the page again. You can then play today's puzzle again. The old player and its streak are gone from this browser, so use a private tab on your own phone.
+- **Other days (local only):** start the local stack and write the local content (see "Play locally"). Then run `npm run debug:day -- 2026-12-05` and open the local site. Run `npm run debug:day -- today` to restore today's real puzzle. The command never connects to the live project.
 
 ## Publish
 
