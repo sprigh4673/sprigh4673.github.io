@@ -46,8 +46,9 @@ function signedIn(): Promise<void> {
 
 /** Debug mode: forgets the player of this browser. The next game call signs in as a new anonymous player. */
 export async function newPlayer(): Promise<void> {
-	const { error } = await client().auth.signOut({ scope: 'local' });
-	if (error) throw new GameError('offline', error.message);
+	// With scope 'local', supabase-js removes the session before it asks the server to revoke it.
+	// So a server error does not keep the old player, and the result needs no check.
+	await client().auth.signOut({ scope: 'local' });
 }
 
 function calls(): GameApi {

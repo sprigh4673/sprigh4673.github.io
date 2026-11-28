@@ -195,6 +195,15 @@
 
 - [ ] **Step 3: Commit** with the subject `docs: explain the debug mode`.
 
+## Changes after the review
+
+An independent review found these points. The code differs from the tasks above in these ways:
+
+1. Decision 2 was wrong. With `scope: 'local'`, supabase-js removes the session before it calls the server. So a server error does not keep the old player. `newPlayer()` no longer checks the result, and the debug bar always loads the page again. The bar has no error message.
+2. `debugDay` changes today's puzzle first and removes today's plays after that. Then a call that fails never loses plays, also outside a transaction.
+3. When today has no local puzzle, the error now also says that today must be in `content/schedule.json`.
+4. The second `newPlayer` test checks the class name `GameError`, not the class, because `vi.resetModules()` gives `client.ts` its own class. Change 1 replaced that test with "still forgets the player when the server cannot revoke the session".
+
 ## Final checks
 
 Run `npm test`, `npm run test:db`, `npm run test:api`, `npm run check`, `npm run content:check` and `npm run build`. All must pass. Report each summary line.

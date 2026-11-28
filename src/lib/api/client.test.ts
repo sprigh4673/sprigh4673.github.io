@@ -17,7 +17,8 @@ vi.mock('@supabase/supabase-js', () => ({
 				getSession: async () => ({ data: { session: fake.session }, error: null }),
 				signOut: async (options: unknown) => {
 					fake.signOutOptions.push(options);
-					if (!fake.signOutError) fake.session = null;
+					// Like supabase-js: scope 'local' removes the session before the server call.
+					fake.session = null;
 					return { error: fake.signOutError };
 				},
 				signInAnonymously: async () => {
@@ -75,10 +76,11 @@ describe('newPlayer', () => {
 		expect(fake.signIns).toBe(2);
 	});
 
-	it('fails as offline when the sign-out fails', async () => {
+	it('still forgets the player when the server cannot revoke the session', async () => {
+		await api.getMyStats();
 		fake.signOutError = { message: 'down' };
-		const error = await newPlayer().catch((e: unknown) => e);
-		// resetModules gives client.ts its own GameError class, so the test checks the name.
-		expect(error).toMatchObject({ name: 'GameError', kind: 'offline' });
+		await newPlayer();
+		await api.getMyStats();
+		expect(fake.signIns).toBe(2);
 	});
 });

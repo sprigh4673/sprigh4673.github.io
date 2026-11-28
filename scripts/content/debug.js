@@ -16,11 +16,14 @@ export async function debugDay(tx, schedule, target) {
 	if (found.length !== day.questions.length) {
 		throw new Error(`A question of ${date} is not in the local database. Run the local content upload first.`);
 	}
-	await tx`delete from private.plays where date = ${today}`;
 	const updated =
 		await tx`update private.puzzles set question_ids = ${day.questions} where date = ${today} returning date`;
 	if (!updated.length) {
-		throw new Error(`The local database has no puzzle for today (${today}). Run the local content upload first.`);
+		throw new Error(
+			`The local database has no puzzle for today (${today}). Make sure that today is in content/schedule.json, then run the local content upload.`
+		);
 	}
+	// Remove the plays only after the puzzle changed, so a failed call never loses plays.
+	await tx`delete from private.plays where date = ${today}`;
 	return { today, questions: day.questions };
 }
