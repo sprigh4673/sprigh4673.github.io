@@ -35,6 +35,38 @@ describe('pinPoints', () => {
 		expect([...points]).toEqual([['DNK', [2, 2]]]);
 	});
 
+	it('puts the pin of each country on the real map inside its largest part', () => {
+		// Ray casting over the parts of a path. The largest bounding box is the part that pinPoints uses.
+		const inside = ([px, py]: [number, number], ring: number[][]) => {
+			let result = false;
+			for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+				const [xi, yi] = ring[i];
+				const [xj, yj] = ring[j];
+				if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) result = !result;
+			}
+			return result;
+		};
+		const largestPart = (d: string) => {
+			const rings = d
+				.split(/(?=M)/)
+				.map((part) => (part.match(/-?[\d.]+,-?[\d.]+/g) ?? []).map((p) => p.split(',').map(Number)))
+				.filter((ring) => ring.length);
+			const area = (ring: number[][]) => {
+				const xs = ring.map(([x]) => x);
+				const ys = ring.map(([, y]) => y);
+				return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
+			};
+			return rings.reduce((best, ring) => (area(ring) > area(best) ? ring : best));
+		};
+		const shapes = world.shapes as unknown as MapShape[];
+		const points = pinPoints(shapes);
+		const outside = shapes
+			.filter((s) => s.code && !s.name && !s.dot)
+			.filter((s) => !inside(points.get(s.code!)!, largestPart(s.d ?? '')))
+			.map((s) => s.code);
+		expect(outside).toEqual([]);
+	});
+
 	it('gives a point for each of the 197 countries on the real map', () => {
 		expect(pinPoints(world.shapes as unknown as MapShape[]).size).toBe(197);
 	});
