@@ -85,7 +85,7 @@
 		"note": "Each dish has one home country. Paella is from Spain (Valencia). Tacos are from Mexico. Goulash is from Hungary. Pho is from Vietnam. Poutine is from Canada (Quebec). Pizza is from Italy (Naples). Countries that serve these dishes, such as the United States, do not count. The source is the Wikipedia article on paella. The articles on taco, goulash, pho, poutine and pizza give the same countries.",
 		"source": "https://en.wikipedia.org/wiki/Paella",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-cheese-homes",
@@ -103,7 +103,7 @@
 		"note": "Each cheese has one home country. Brie is from France. Gouda is from the Netherlands. Cheddar is from England, which counts as the United Kingdom. Emmental is from Switzerland. Manchego is from Spain. Parmesan is the English name of Parmigiano Reggiano from Italy. Many countries make cheeses with these names, but they do not count. The source is the Wikipedia article on Brie. The articles on Gouda, Cheddar, Emmental, Manchego and Parmigiano Reggiano give the same countries.",
 		"source": "https://en.wikipedia.org/wiki/Brie",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-dish-homes-more",
@@ -119,7 +119,7 @@
 		"note": "Each food has one home country. Bratwurst is from Germany. Peking duck is from China (Beijing). Stroopwafel is from the Netherlands (Gouda). Pastel de nata is from Portugal (Belém, Lisbon). Countries where people also eat these foods do not count. The source is the Wikipedia article on bratwurst. The articles on Peking duck, stroopwafel and pastel de nata give the same countries.",
 		"source": "https://en.wikipedia.org/wiki/Bratwurst",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-arabic-coffee-unesco",
@@ -136,7 +136,7 @@
 		"note": "Arabic coffee, a symbol of generosity, is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO listed it in 2015 for Oman, Qatar, Saudi Arabia and the United Arab Emirates. In 2024 UNESCO extended the listing to Jordan. The five states are the submitting states in the current UNESCO file. Turkey has a separate listing for Turkish coffee. It does not count here. Kuwait, Bahrain and other Arab countries are not part of the listing.",
 		"source": "https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-01074",
 		"asOf": "2026-11-28",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-best-restaurant-winners",
@@ -155,7 +155,7 @@
 		"note": "The list is now named The 50 Best Restaurants. It counts the country of each No. 1 restaurant from 2002 to 2026. The winners are El Bulli, El Celler de Can Roca, Disfrutar and Asador Etxebarri (Spain); The French Laundry and Eleven Madison Park (United States); The Fat Duck (United Kingdom); Noma and Geranium (Denmark); Osteria Francescana (Italy); Mirazur (France); and Central and Maido (Peru). No list came out in 2020. Restaurants at No. 2 or lower do not count. The 2026 No. 1 is checked in news reports. The next list comes out in 2027.",
 		"source": "https://en.wikipedia.org/wiki/The_World%27s_50_Best_Restaurants",
 		"asOf": "2026-11-28",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "food-dish-homes-lesser-known",
@@ -172,6 +172,6 @@
 		"note": "Each dish has one home country. Khachapuri is from Georgia. Bunny chow is from South Africa (Durban). Poke is from Hawaii, which counts as the United States. Mohinga is from Myanmar. Rösti is from Switzerland (the canton of Bern). Countries that serve these dishes now do not count. The source is the Wikipedia article on khachapuri. The articles on bunny chow, poke, mohinga and rösti give the same countries.",
 		"source": "https://en.wikipedia.org/wiki/Khachapuri",
 		"asOf": "",
-		"status": "draft"
+		"status": "approved"
 	}
 ]

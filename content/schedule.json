@@ -133,5 +133,23 @@
 			"sports-womens-world-cup-winners",
 			"nature-nile-basin"
 		]
+	},
+	{
+		"date": "2026-12-13",
+		"number": 16,
+		"questions": [
+			"food-cheese-homes",
+			"nature-danube-countries",
+			"culture-nobel-literature-spanish"
+		]
+	},
+	{
+		"date": "2026-12-14",
+		"number": 17,
+		"questions": [
+			"food-dish-homes-classic",
+			"nature-eight-thousanders",
+			"sports-womens-world-cup-hosts"
+		]
 	}
 ]
