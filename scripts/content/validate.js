@@ -1,9 +1,13 @@
+import { readFileSync } from 'node:fs';
 /**
  * @typedef {{ id: string, category: string, difficulty: number, prompt: string, answers: string[],
  *   note: string, source: string, asOf: string, status: string }} Question
  */
 
-export const CATEGORIES = ['food', 'animals', 'sports', 'nature', 'culture', 'landmarks'];
+/** The category ids, from content/categories.json. The app reads the same file. */
+export const CATEGORIES = JSON.parse(
+	readFileSync(new URL('../../content/categories.json', import.meta.url), 'utf8')
+).map((/** @type {{ id: string }} */ c) => c.id);
 
 /**
  * Applies the rejection rules of spec section 7.

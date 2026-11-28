@@ -1,0 +1,8 @@
+[
+	{ "id": "food", "label": "Food and drink", "short": "Food" },
+	{ "id": "animals", "label": "Animals and plants", "short": "Animals" },
+	{ "id": "sports", "label": "Sports", "short": "Sports" },
+	{ "id": "nature", "label": "Nature and landscape", "short": "Nature" },
+	{ "id": "culture", "label": "Culture and language", "short": "Culture" },
+	{ "id": "landmarks", "label": "Landmarks and history", "short": "Landmarks" }
+]
