@@ -85,6 +85,10 @@ These notes come from the reviews of Plan 1.
     - d3-zoom has no tap-or-drag limit for touch. Check on an iPhone that a short drag does not also pick a country.
     - A finger on the map pans the map and does not scroll the page (`touch-action: none`). The mouse wheel over the map zooms and does not scroll the page. Check that this is acceptable on the reveal screen, which is longer than a phone screen.
     - A tap on a 5th country does nothing and shows no message. The label under the map keeps the last tapped country after its pick is removed.
+12. The final review of Plan 4 left these points for Plan 6 and later:
+    - The countdown uses the clock of the device. If that clock is fast, the reload at 00:00 can still get the old puzzle, and the page then shows a new 24-hour countdown until the player reloads. Check this after the launch. A fix is to load again after about 10 seconds when the date did not change.
+    - The client shows every server failure that is not a game error as "offline", and it logs nothing. On the first live deploy, look at the network panel of the browser for the real error (for example a missing grant).
+    - Phase 2: if the site adds OAuth or magic-link sign-in, use `flowType: 'pkce'` and turn `detectSessionInUrl` on only for the callback page.
 
 ## Notes for Phase 2
 
