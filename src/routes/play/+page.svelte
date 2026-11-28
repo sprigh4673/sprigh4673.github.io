@@ -45,24 +45,28 @@
 	<p>Next puzzle in {#key play}<Countdown onzero={start} />{/key}</p>
 	<p><a class="button" href={resolve('/')}>Home</a></p>
 {:else if play.puzzle && play.phase.kind === 'question'}
-	<QuestionView
-		question={play.puzzle.questions[play.phase.index]}
-		picks={play.picks}
-		{busy}
-		message={play.message}
-		canRetry={play.retry === 'lockIn'}
-		onchange={(picks) => (play.picks = picks)}
-		onlockin={submit}
-		onretry={retry}
-	/>
+	{#key `${play.puzzle.date}:${play.phase.index}`}
+		<QuestionView
+			question={play.puzzle.questions[play.phase.index]}
+			picks={play.picks}
+			{busy}
+			message={play.message}
+			canRetry={play.retry === 'lockIn'}
+			onchange={(picks) => (play.picks = picks)}
+			onlockin={submit}
+			onretry={retry}
+		/>
+	{/key}
 {:else if play.puzzle && play.phase.kind === 'reveal'}
 	{@const question = play.puzzle.questions[play.phase.index]}
 	{#if question.reveal}
-		<RevealView
-			{question}
-			reveal={question.reveal}
-			nextLabel={play.puzzle.questions.some((q) => !q.reveal) ? 'Next question' : 'See results'}
-			onnext={() => (play = next($state.snapshot(play)))}
-		/>
+		{#key `${play.puzzle.date}:${play.phase.index}`}
+			<RevealView
+				{question}
+				reveal={question.reveal}
+				nextLabel={play.puzzle.questions.some((q) => !q.reveal) ? 'Next question' : 'See results'}
+				onnext={() => (play = next($state.snapshot(play)))}
+			/>
+		{/key}
 	{/if}
 {/if}

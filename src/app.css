@@ -57,6 +57,11 @@ a {
 	outline-offset: 3px;
 }
 
+/* A screen change focuses the heading. It is not interactive. */
+h1:focus {
+	outline: none;
+}
+
 .button {
 	display: inline-flex;
 	align-items: center;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { PuzzleQuestion } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
 	import { addPick, canLockIn, removePick, togglePick } from '#lib/game/picks';
@@ -26,6 +27,10 @@
 		onlockin: () => void;
 		onretry: () => void;
 	} = $props();
+
+	let heading: HTMLHeadingElement;
+	// A new screen moves focus here, so a screen reader reads the new question.
+	onMount(() => heading.focus());
 </script>
 
 <article class="screen">
@@ -33,7 +38,7 @@
 		<span class="chip">{category(question.category).label}</span>
 		<span class="muted">Question {question.question} of 3</span>
 	</header>
-	<h1>{question.prompt}</h1>
+	<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
 	<WorldMap picked={picks} onpick={(code) => onchange(togglePick(picks, code))} />
 	<CountrySearch {picks} onpick={(code) => onchange(addPick(picks, code))} />
 	<PickSlots {picks} onremove={(code) => onchange(removePick(picks, code))} />
