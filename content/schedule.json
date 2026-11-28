@@ -1,1 +1,137 @@
-[]
+[
+	{
+		"date": "2026-11-28",
+		"number": 1,
+		"questions": [
+			"animals-polar-bear-range",
+			"food-couscous-unesco",
+			"sports-f1-champion-nationalities"
+		]
+	},
+	{
+		"date": "2026-11-29",
+		"number": 2,
+		"questions": [
+			"nature-alps-countries",
+			"culture-peso-currencies",
+			"landmarks-great-spa-towns"
+		]
+	},
+	{
+		"date": "2026-11-30",
+		"number": 3,
+		"questions": [
+			"sports-copa-america-winners",
+			"food-mediterranean-diet-unesco",
+			"animals-andean-flamingo-range"
+		]
+	},
+	{
+		"date": "2026-12-01",
+		"number": 4,
+		"questions": [
+			"nature-andes-countries",
+			"culture-portuguese-official",
+			"landmarks-le-corbusier-sites"
+		]
+	},
+	{
+		"date": "2026-12-02",
+		"number": 5,
+		"questions": [
+			"sports-summer-olympics-hosts",
+			"animals-asian-elephant-range",
+			"food-bocuse-dor-winners"
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"number": 6,
+		"questions": [
+			"nature-baltic-sea-coast",
+			"culture-pound-currencies",
+			"landmarks-legoland-parks"
+		]
+	},
+	{
+		"date": "2026-12-04",
+		"number": 7,
+		"questions": [
+			"sports-world-cup-winners",
+			"animals-gorilla-range",
+			"food-flatbread-unesco"
+		]
+	},
+	{
+		"date": "2026-12-05",
+		"number": 8,
+		"questions": [
+			"nature-equator-land",
+			"landmarks-maya-civilization",
+			"culture-cfa-franc"
+		]
+	},
+	{
+		"date": "2026-12-06",
+		"number": 9,
+		"questions": [
+			"culture-german-official",
+			"animals-snow-leopard-range",
+			"sports-tour-de-france-winner-nationalities"
+		]
+	},
+	{
+		"date": "2026-12-07",
+		"number": 10,
+		"questions": [
+			"culture-nordic-cross-flags",
+			"nature-amazon-rainforest",
+			"landmarks-longest-suspension-bridges"
+		]
+	},
+	{
+		"date": "2026-12-08",
+		"number": 11,
+		"questions": [
+			"culture-stan-names",
+			"sports-rugby-world-cup-winners",
+			"animals-mandrill-range"
+		]
+	},
+	{
+		"date": "2026-12-09",
+		"number": 12,
+		"questions": [
+			"culture-union-jack-flags",
+			"landmarks-ten-tallest-buildings",
+			"nature-lake-tanganyika"
+		]
+	},
+	{
+		"date": "2026-12-10",
+		"number": 13,
+		"questions": [
+			"landmarks-disney-theme-parks",
+			"sports-winter-olympics-hosts",
+			"animals-red-panda-range"
+		]
+	},
+	{
+		"date": "2026-12-11",
+		"number": 14,
+		"questions": [
+			"landmarks-new-seven-wonders",
+			"nature-caspian-sea-coast",
+			"culture-eurovision-multiple-winners"
+		]
+	},
+	{
+		"date": "2026-12-12",
+		"number": 15,
+		"questions": [
+			"landmarks-soviet-republics",
+			"sports-womens-world-cup-winners",
+			"nature-nile-basin"
+		]
+	}
+]

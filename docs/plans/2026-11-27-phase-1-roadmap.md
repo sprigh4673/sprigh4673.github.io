@@ -76,6 +76,7 @@ These notes come from the reviews of Plan 1.
 4. Before that reset, delete the test plays and puzzle days in the live database. The upload refuses to change a day that has plays, and its error lists those days.
 5. Make sure that the exposed schemas of the live project are only `public` and `graphql_public`, as in `supabase/config.jsonc`.
 6. Keep the PostgREST setting `db-tx-end` at its default (`commit`). Otherwise a player can ask for a rollback and see the answers without a saved play.
+7. Plan 5 made a schedule from its own date. On launch day, reset `content/schedule.json` to `[]` and make the schedule again (item 3).
 
 ## Notes for Phase 2
 
