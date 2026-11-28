@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayabusa-Bulk-Runner - Bulk Windows Triage Reports and Cross-Host Dashboard</title>
+<meta name="description" content="Hayabusa-Bulk-Runner bulk-runs Hayabusa across a folder of Windows triage collections, creating one run per host, per-host reports, and a cross-host triage dashboard for faster incident response and digital forensics review.">
+<meta name="keywords" content="dfir, digital-forensics, evtx, hayabusa, incident-response, kape, powershell, sigma, timeline, triage, windows">
+<meta name="author" content="Hayabusa-Bulk-Runner">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner">
+<meta property="og:title" content="Hayabusa-Bulk-Runner - Run Triage Across Every Host">
+<meta property="og:description" content="Bulk-run Hayabusa across a folder of triage collections, one run per host, with per-host reports and a cross-host triage dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hayabusa-Bulk-Runner - Run Triage Across Every Host">
+<meta name="twitter:description" content="Bulk-run Hayabusa across a folder of triage collections, one run per host, with per-host reports and a cross-host triage dashboard.">
+</head>
+<body style="margin:0; background:#eef4ff; color:#172033; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; line-height:1.65;">
+<main style="max-width:1120px; margin:0 auto; padding:24px 16px 56px;">
+
+<header style="background:linear-gradient(135deg,#ffffff,#f8fbff); border:1px solid #dbe7ff; border-radius:22px; padding:clamp(24px,4vw,44px); box-shadow:0 18px 45px rgba(15,23,42,0.10); margin-bottom:24px;">
+<h1 style="font-size:clamp(30px,5vw,48px); line-height:1.15; margin:0 0 18px; color:#0f172a; letter-spacing:-0.02em;">🦅 Hayabusa-Bulk-Runner - Run Triage Across Every Host</h1>
+<p style="font-size:clamp(17px,2.2vw,20px); margin:0 0 16px; color:#334155;">Bulk-run Hayabusa across a folder of triage collections, one run per host, with per-host reports and a cross-host triage dashboard.</p>
+<p style="font-size:17px; margin:0 0 22px; color:#475569;">Hayabusa-Bulk-Runner is built for incident responders, forensic analysts, and Windows administrators who need clear answers from many triage packages without repeating the same steps for every machine.</p>
+<a href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases" style="display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ff7a59,#ffd166,#4cc9f0); color:#0b1220; padding:16px 28px; border-radius:999px; text-decoration:none; font-weight:800; font-size:18px; box-shadow:0 12px 24px rgba(37,99,235,0.28); border:2px solid rgba(255,255,255,0.75); margin:8px 0 10px;">Download Hayabusa-Bulk-Runner</a>
+<p style="font-size:14px; color:#475569; margin:10px 0 0;">Visit this link to download the application.</p>
+</header>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,32px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+<h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🧭 Overview</h2>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">A triage collection is a folder of Windows evidence collected from a computer. It may contain event logs, system details, and other records that help you understand what happened on that host. Hayabusa-Bulk-Runner lets you work with a whole folder of these collections at once.</p>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">Instead of opening each collection one at a time, you point the application at the main folder. The application runs Hayabusa once for each host folder it finds. That creates a repeatable workflow: one run per host, per-host reports for detail, and a cross-host triage dashboard for the bigger picture.</p>
+<p style="font-size:17px; color:#334155; margin:0;">This is useful when a case involves several Windows machines and you need a consistent view across all of them. The application keeps the work organized so you can compare hosts, spot patterns, and move through a response or review faster.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,32px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+<h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">📦 What It Does</h2>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">Hayabusa-Bulk-Runner handles the repetitive part of multi-host triage. You provide a folder that contains one or more host collections, and the application organizes the bulk run.</p>
+<ul style="margin:0 0 16px 0; padding-left:24px; color:#334155; font-size:17px;">
+<li style="margin:8px 0;">Scans a folder of triage collections and identifies host folders.</li>
+<li style="margin:8px 0;">Runs Hayabusa one time per host, keeping each host’s work separate.</li>
+<li style="margin:8px 0;">Creates per-host reports so you can review one machine at a time.</li>
+<li style="margin:8px 0;">Builds a cross-host triage dashboard for comparison and review.</li>
+<li style="margin:8px 0;">Keeps output organized so results are easier to find, share, and revisit.</li>
+</ul>
+<p style="font-size:17px; color:#334155; margin:0;">The tool is designed around a folder-based workflow. That means you can prepare the collections in a structure you already understand, then let the application do the bulk processing.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,32px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+<h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">⚡ Why It Helps</h2>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">When you are dealing with many Windows hosts, small repeated steps add up. Opening each collection, starting a run, naming the output, and checking the result can take time and invite mistakes. This application reduces that repetition.</p>
+<ul style="margin:0 0 16px 0; padding-left:24px; color:#334155; font-size:17px;">
+<li style="margin:8px 0;"><strong>Consistent runs:</strong> each host is processed in the same way.</li>
+<li style="margin:8px 0;"><strong>Clear separation:</strong> one host’s report does not get mixed into another host’s report.</li>
+<li style="margin:8px 0;"><strong>Faster reviews:</strong> the dashboard helps you compare hosts without opening every folder first.</li>
+<li style="margin:8px 0;"><strong>Simple organization:</strong> reports and dashboard files stay together in an output area you choose.</li>
+<li style="margin:8px 0;"><strong>Better handoffs:</strong> teammates can review the same per-host reports and the same cross-host view.</li>
+</ul>
+<p style="font-size:17px; color:#334155; margin:0;">The result is a workflow that is easier to explain, easier to repeat, and easier to audit when a case involves multiple machines.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,32px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+<h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🚀 Getting Started</h2>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">To get the application, visit the releases page using the link below. That page is the download page for Hayabusa-Bulk-Runner.</p>
+<a href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases" style="display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#2563eb,#06b6d4); color:#ffffff; padding:15px 26px; border-radius:12px; text-decoration:none; font-weight:800; font-size:17px; box-shadow:0 10px 20px rgba(37,99,235,0.25); margin:4px 0 14px;">Visit the Download Page</a>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;"><strong>Download step:</strong> Visit this link to download the application.</p>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">After the download finishes, keep the downloaded file in a folder you can easily find, such as your Downloads folder. When you are ready, open the application to begin. No programming knowledge is needed for the basic workflow.</p>
+<p style="font-size:17px; color:#334155; margin:0;">You do not need to prepare scripts or understand command-line tools. The main workflow is folder-based: choose the triage folder, choose where results should go, and start the bulk run.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,32px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+<h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🖱️ First Run at a Glance</h2>
+<p style="font-size:17px; color:#334155; margin:0 0 16px;">A first run is simple when the folder is prepared. Use this sequence to keep the workflow clear.</p>
+<ol style="margin:0 0 16px 0; padding-left:24px; color:#334155; font-size:17px;">
+<li style="margin:8px 0;">Create a main folder that contains your triage collections.</li>
+<li style="margin:8px 0;">Place each host’s collection in its own subfolder inside that main folder.</li>
+<li style="margin:8px 0;">Open Hayabusa-Bulk-Runner.</li>
+<li style="margin:8px 0;">Select the main folder when the application asks for the folder of collections.</li>
+<li style="margin:8px 0;">Choose an output folder where the reports and dashboard should be saved.</li>
+<li style="margin:8px 0;">Start the bulk run and wait for it to<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayabusa-Bulk-Runner - Bulk Windows Triage Reports and Cross-Host Dashboard</title>
+<meta name="description" content="Hayabusa-Bulk-Runner bulk-runs Hayabusa across a folder of Windows triage collections, creating one run per host, per-host reports, and a cross-host triage dashboard for faster incident response and digital forensics review.">
+<meta name="keywords" content="dfir, digital-forensics, evtx, hayabusa, incident-response, kape, powershell, sigma, timeline, triage, windows">
+<meta name="author" content="Hayabusa-Bulk-Runner">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner">
+<meta property="og:title" content="Hayabusa-Bulk-Runner - Run Triage Across Every Host">
+<meta property="og:description" content="Bulk-run Hayabusa across a folder of triage collections, one run per host, with per-host reports and a cross-host triage dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases">
+<meta property="og:site_name" content="Hayabusa-Bulk-Runner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hayabusa-Bulk-Runner - Run Triage Across Every Host">
+<meta name="twitter:description" content="Bulk-run Hayabusa across a folder of triage collections, one run per host, with per-host reports and a cross-host triage dashboard.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  a:hover { filter: brightness(1.05); }
+  h1, h2, h3 { font-weight: 800; }
+  ul, ol { max-width: 72ch; }
+  p { max-width: 78ch; }
+  @media (max-width: 600px) {
+    h1 { font-size: 30px !important; }
+    a { width: 100%; }
+  }
+</style>
+</head>
+<body style="margin:0; background:#eef4ff; color:#172033; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; line-height:1.65;">
+<main style="max-width:1080px; margin:0 auto; padding:24px 16px 60px;">
+
+<header style="background:linear-gradient(135deg,#ffffff,#f8fbff); border:1px solid #dbe7ff; border-radius:22px; padding:clamp(24px,4vw,46px); box-shadow:0 18px 45px rgba(15,23,42,0.10); margin-bottom:24px;">
+  <h1 style="font-size:clamp(30px,5vw,48px); line-height:1.15; margin:0 0 18px; color:#0f172a; letter-spacing:-0.02em;">🦅 Hayabusa-Bulk-Runner - Run Triage Across Every Host</h1>
+  <p style="font-size:clamp(17px,2.2vw,20px); margin:0 0 16px; color:#1e293b; font-weight:600;">Bulk-run Hayabusa across a folder of triage collections, one run per host, with per-host reports and a cross-host triage dashboard.</p>
+  <p style="font-size:17px; margin:0 0 24px; color:#475569;">Hayabusa-Bulk-Runner is built for incident responders, forensic analysts, and Windows administrators who need clear answers from many triage packages without repeating the same steps for every machine.</p>
+  <a href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases" style="display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ff7a59,#ffd166,#4cc9f0); color:#0b1220; padding:16px 30px; border-radius:999px; text-decoration:none; font-weight:800; font-size:18px; box-shadow:0 14px 28px rgba(37,99,235,0.28); border:2px solid rgba(255,255,255,0.8); margin:4px 0 12px;">Download Hayabusa-Bulk-Runner</a>
+  <p style="font-size:14px; color:#475569; margin:12px 0 0;">Visit this link to download the application.</p>
+</header>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🧭 Overview</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">A triage collection is a folder of Windows evidence gathered from one computer. It usually holds event logs, system details, and other records that help you understand what happened on that host. Hayabusa-Bulk-Runner lets you work with a whole folder of those collections at once.</p>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">Instead of opening each collection one at a time, you point the application at a single main folder. The application finds the host folders inside it and runs Hayabusa once for each host. You get a repeatable routine: one run per host, per-host reports for the detail, and a cross-host triage dashboard for the wider picture.</p>
+  <p style="font-size:17px; color:#334155; margin:0;">This is most useful when a case covers several Windows machines and you need a consistent view across all of them. The application keeps the work organized so you can compare hosts, spot patterns, and move through a response or a review faster.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">📦 What It Does</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">Hayabusa-Bulk-Runner handles the repetitive part of multi-host triage. You give it a folder of collections, and it organizes the bulk run from start to finish.</p>
+  <ul style="margin:0 0 16px 0; padding-left:24px; color:#334155; font-size:17px;">
+    <li style="margin:9px 0;">Scans a folder of triage collections and picks out the individual host folders.</li>
+    <li style="margin:9px 0;">Runs Hayabusa one time per host, keeping each host’s work separate from the others.</li>
+    <li style="margin:9px 0;">Produces per-host reports so you can review one machine at a time.</li>
+    <li style="margin:9px 0;">Builds a cross-host triage dashboard so results can be compared side by side.</li>
+    <li style="margin:9px 0;">Keeps output organized so results are easy to find, share, and revisit later.</li>
+  </ul>
+  <p style="font-size:17px; color:#334155; margin:0;">Everything is built around a folder-based workflow. You prepare the collections in a structure you already understand, then let the application carry out the bulk processing.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">⚡ Why It Helps</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">When many Windows hosts are involved, the small repeated steps add up. Opening each collection, starting a run, naming the output, and checking the result takes time and invites mistakes. This application cuts that repetition down.</p>
+  <ul style="margin:0 0 16px 0; padding-left:24px; color:#334155; font-size:17px;">
+    <li style="margin:9px 0;"><strong>Consistent runs:</strong> every host is processed in the same way, so results are easier to trust and compare.</li>
+    <li style="margin:9px 0;"><strong>Clear separation:</strong> one host’s report does not get mixed into another host’s report.</li>
+    <li style="margin:9px 0;"><strong>Faster reviews:</strong> the dashboard gives you a starting point before you open individual folders.</li>
+    <li style="margin:9px 0;"><strong>Simple organization:</strong> reports and dashboard output stay together in an output area you choose.</li>
+    <li style="margin:9px 0;"><strong>Better handoffs:</strong> teammates can review the same per-host reports and the same cross-host view.</li>
+  </ul>
+  <p style="font-size:17px; color:#334155; margin:0;">The result is a workflow that is easier to explain, easier to repeat, and easier to check when a case involves multiple machines.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🚀 Getting Started</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">The application is distributed through the releases page. Use the button below to reach it.</p>
+  <a href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases" style="display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#2563eb,#06b6d4); color:#ffffff; padding:15px 28px; border-radius:12px; text-decoration:none; font-weight:800; font-size:17px; box-shadow:0 12px 22px rgba(37,99,235,0.25); margin:4px 0 16px;">Visit the Download Page</a>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;"><strong>Download step:</strong> Visit this link to download the application.</p>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">Keep the download in a folder you can easily find again, such as your Downloads folder. When you are ready, open the application to begin. No programming knowledge is needed for the basic workflow.</p>
+  <p style="font-size:17px; color:#334155; margin:0;">You do not need to write scripts or learn command-line tools. The main workflow is folder-based: choose the triage folder, choose where the results should go, and start the bulk run.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🖱️ First Run at a Glance</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">A first run goes smoothly when the folder is prepared beforehand. Follow this order and the steps stay clear.</p>
+  <ol style="margin:0 0 16px 0; padding-left:24px; color:#334155; font-size:17px;">
+    <li style="margin:9px 0;">Create one main folder to hold all of your triage collections.</li>
+    <li style="margin:9px 0;">Place each host’s collection in its own subfolder inside that main folder.</li>
+    <li style="margin:9px 0;">Open Hayabusa-Bulk-Runner.</li>
+    <li style="margin:9px 0;">Select the main folder when the application asks for the folder of collections.</li>
+    <li style="margin:9px 0;">Choose an output folder where the reports and the dashboard should be saved.</li>
+    <li style="margin:9px 0;">Start the bulk run and let it work through each host in turn.</li>
+    <li style="margin:9px 0;">When the run finishes, open the output folder to review the per-host reports and the cross-host dashboard.</li>
+  </ol>
+  <p style="font-size:17px; color:#334155; margin:0;">Large collections take longer to process. A folder with several hosts can take a while, so let the run continue without closing the window until it reports that it has finished.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🗂️ How the Folder Layout Works</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">The application treats each subfolder as a separate host. A simple layout is easiest to work with: one main folder, one subfolder per host inside it, and that is all the preparation you need.</p>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">For example, a main folder could be named “Case-1042” and contain subfolders named after each computer, such as “WS-014”, “WS-027”, and “SRV-003”. Each of those subfolders holds the collection taken from that host. When the run starts, the application works through them one by one and produces a separate report for each.</p>
+  <p style="font-size:17px; color:#334155; margin:0;">Naming host folders after the computer name, or after an asset label you recognize, makes the output much easier to read later. It also helps when you compare hosts on the dashboard, because each entry carries a name you can immediately connect to a machine.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">📊 What You Get Back</h2>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">After a bulk run, the output folder holds two kinds of results that serve different purposes.</p>
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">Per-host reports</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">Each host gets its own report. This is where you go for detail on a single machine: what was found in its event logs, what stood out, and what you want to look at more closely. Because the reports stay separate, you can open one host without sifting through the results of every other host.</p>
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">Cross-host triage dashboard</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">The dashboard brings the hosts together in one place. It is the view you use first when you want to know where to concentrate your effort across the whole set. Instead of opening every report in turn, you can compare hosts, notice which ones stand out, and then dig into those individual reports for the full story.</p>
+  <p style="font-size:17px; color:#334155; margin:0;">Working in that order, dashboard first and per-host reports second, keeps a multi-host review focused and saves time on large collections.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">🎯 Who It Is For</h2>
+  <ul style="margin:0; padding-left:24px; color:#334155; font-size:17px;">
+    <li style="margin:9px 0;"><strong>Incident responders</strong> who need a quick read across many Windows hosts during an active case.</li>
+    <li style="margin:9px 0;"><strong>Digital forensics analysts</strong> who want per-host detail without losing the whole-set view.</li>
+    <li style="margin:9px 0;"><strong>Windows administrators</strong> reviewing collected event logs from several machines at once.</li>
+    <li style="margin:9px 0;"><strong>Teams using KAPE or similar collection tools</strong> who already hold a folder of host collections and want to process them together.</li>
+    <li style="margin:9px 0;"><strong>Anyone who prefers reports over command-line output</strong> and wants a straightforward, repeatable routine.</li>
+  </ul>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">✅ Tips for a Smooth Run</h2>
+  <ul style="margin:0; padding-left:24px; color:#334155; font-size:17px;">
+    <li style="margin:9px 0;">Keep one host per subfolder. Mixing two hosts into one folder makes the results harder to read.</li>
+    <li style="margin:9px 0;">Use the computer name for the subfolder so reports and dashboard entries are easy to identify.</li>
+    <li style="margin:9px 0;">Pick an output folder that is not inside the folder of collections, so input and output stay separate.</li>
+    <li style="margin:9px 0;">Leave the application open while a run is in progress, especially with many hosts or large logs.</li>
+    <li style="margin:9px 0;">Start with a small test folder of two or three hosts before pointing the application at a large case folder.</li>
+    <li style="margin:9px 0;">Keep the output folder with the case files so the reports and dashboard travel together.</li>
+  </ul>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:clamp(20px,3vw,34px); margin-bottom:20px; box-shadow:0 10px 24px rgba(15,23,42,0.05);">
+  <h2 style="font-size:clamp(22px,3vw,30px); line-height:1.2; margin:0 0 14px; color:#0f172a; letter-spacing:-0.01em;">❓ Common Questions</h2>
+
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">Do I need to know how to program?</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">No. The workflow is built around choosing folders and starting a run. If you can create a folder and copy files into it, you can use the application.</p>
+
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">Do I need to install Hayabusa separately?</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">The application is designed to bulk-run Hayabusa for you, so the run is driven from a single place rather than host by host. Open the application, point it at your folder of collections, and let it handle each host.</p>
+
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">How many hosts can I process at once?</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">There is no fixed number to prepare for. The application works through the host folders it finds. More hosts simply means a longer run, so plan for the time a large case folder will take.</p>
+
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">What if my collection folder has extra files in it?</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">Keep the main folder tidy and hold only host subfolders inside it. That keeps the mapping between a subfolder and a host report clean and predictable.</p>
+
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">Where do the results end up?</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">In the output folder you choose during setup. That folder holds the per-host reports and the cross-host triage dashboard, which you can open and share like any other file.</p>
+
+  <h3 style="font-size:19px; margin:20px 0 8px; color:#0f172a;">Where do I get the application?</h3>
+  <p style="font-size:17px; color:#334155; margin:0 0 16px;">From the releases page. Visit this link to download the application: <a href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases" style="display:inline-block; background:#2563eb; color:#ffffff; padding:6px 14px; border-radius:8px; text-decoration:none; font-weight:700;">Download page</a></p>
+</section>
+
+<footer style="text-align:center; padding:10px 4px 0;">
+  <a href="https://github.com/sprigh4673/Hayabusa-Bulk-Runner/releases" style="display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0f172a,#2563eb); color:#ffffff; padding:16px 32px; border-radius:14px; text-decoration:none; font-weight:800; font-size:17px; box-shadow:0 14px 26px rgba(15,23,42,0.25);">Get Hayabusa-Bulk-Runner</a>
+</footer>
+
+</main>
+</body>
+</html>
