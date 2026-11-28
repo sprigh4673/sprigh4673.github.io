@@ -29,12 +29,16 @@ async function signIn(): Promise<void> {
 	if (result.error) throw new GameError('offline', result.error.message);
 }
 
+/** Shares one sign-in between calls at the same time. Each later call checks the session again. */
 function signedIn(): Promise<void> {
-	session ??= signIn().catch((error: unknown) => {
-		console.error(error); // play.ts does not log "offline", so a sign-in problem shows here.
-		session = undefined; // The next call tries again.
-		throw error instanceof GameError ? error : new GameError('offline', String(error));
-	});
+	session ??= signIn()
+		.catch((error: unknown) => {
+			console.error(error); // play.ts does not log "offline", so a sign-in problem shows here.
+			throw error instanceof GameError ? error : new GameError('offline', String(error));
+		})
+		.finally(() => {
+			session = undefined;
+		});
 	return session;
 }
 
