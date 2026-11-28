@@ -1,0 +1,59 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$app/env/public';
+import { gameApi } from './game';
+import { GameError, type GameApi } from './types';
+
+/** A request with no answer in this time fails as "offline" (spec section 10). */
+const TIMEOUT_MS = 10_000;
+
+let supabase: SupabaseClient | undefined;
+let session: Promise<void> | undefined;
+
+function client(): SupabaseClient {
+	supabase ??= createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+		global: {
+			fetch: (input, init) =>
+				fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(TIMEOUT_MS) })
+		}
+	});
+	return supabase;
+}
+
+/** Signs in as an anonymous player when the browser has no session. supabase-js keeps the session (spec section 8.3). */
+async function signIn(): Promise<void> {
+	const auth = client().auth;
+	const { data, error } = await auth.getSession();
+	if (error) throw new GameError('offline', error.message);
+	if (data.session) return;
+	const result = await auth.signInAnonymously();
+	if (result.error) throw new GameError('offline', result.error.message);
+}
+
+function signedIn(): Promise<void> {
+	session ??= signIn().catch((error: unknown) => {
+		console.error(error); // play.ts does not log "offline", so a sign-in problem shows here.
+		session = undefined; // The next call tries again.
+		throw error instanceof GameError ? error : new GameError('offline', String(error));
+	});
+	return session;
+}
+
+function calls(): GameApi {
+	return gameApi({ rpc: (fn, args) => client().rpc(fn, args) });
+}
+
+/** The game functions for this browser. Each call signs in first when necessary. */
+export const api: GameApi = {
+	async getPuzzle() {
+		await signedIn();
+		return calls().getPuzzle();
+	},
+	async submitPicks(date, question, picks) {
+		await signedIn();
+		return calls().submitPicks(date, question, picks);
+	},
+	async getMyStats() {
+		await signedIn();
+		return calls().getMyStats();
+	}
+};
