@@ -4,6 +4,8 @@ import type { GameApi } from './types';
 const fake = vi.hoisted(() => ({
 	session: null as object | null,
 	signIns: 0,
+	signOutOptions: [] as unknown[],
+	signOutError: null as { message: string } | null,
 	options: undefined as { auth?: { detectSessionInUrl?: boolean } } | undefined
 }));
 
@@ -13,6 +15,11 @@ vi.mock('@supabase/supabase-js', () => ({
 		return {
 			auth: {
 				getSession: async () => ({ data: { session: fake.session }, error: null }),
+				signOut: async (options: unknown) => {
+					fake.signOutOptions.push(options);
+					if (!fake.signOutError) fake.session = null;
+					return { error: fake.signOutError };
+				},
 				signInAnonymously: async () => {
 					fake.signIns++;
 					fake.session = { user: {} };
@@ -28,13 +35,16 @@ vi.mock('@supabase/supabase-js', () => ({
 }));
 
 let api: GameApi;
+let newPlayer: () => Promise<void>;
 
 beforeEach(async () => {
 	// client.ts keeps module state, so each test loads a fresh copy.
 	vi.resetModules();
-	({ api } = await import('./client'));
+	({ api, newPlayer } = await import('./client'));
 	fake.session = null;
 	fake.signIns = 0;
+	fake.signOutOptions = [];
+	fake.signOutError = null;
 });
 
 describe('the sign-in of client.ts', () => {
@@ -53,5 +63,22 @@ describe('the sign-in of client.ts', () => {
 	it('never reads a session from the page URL', async () => {
 		await api.getMyStats();
 		expect(fake.options?.auth?.detectSessionInUrl).toBe(false);
+	});
+});
+
+describe('newPlayer', () => {
+	it('signs out only this browser, and the next call signs in again', async () => {
+		await api.getMyStats();
+		await newPlayer();
+		await api.getMyStats();
+		expect(fake.signOutOptions).toEqual([{ scope: 'local' }]);
+		expect(fake.signIns).toBe(2);
+	});
+
+	it('fails as offline when the sign-out fails', async () => {
+		fake.signOutError = { message: 'down' };
+		const error = await newPlayer().catch((e: unknown) => e);
+		// resetModules gives client.ts its own GameError class, so the test checks the name.
+		expect(error).toMatchObject({ name: 'GameError', kind: 'offline' });
 	});
 });

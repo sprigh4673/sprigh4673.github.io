@@ -44,6 +44,12 @@ function signedIn(): Promise<void> {
 	return session;
 }
 
+/** Debug mode: forgets the player of this browser. The next game call signs in as a new anonymous player. */
+export async function newPlayer(): Promise<void> {
+	const { error } = await client().auth.signOut({ scope: 'local' });
+	if (error) throw new GameError('offline', error.message);
+}
+
 function calls(): GameApi {
 	return gameApi({ rpc: (fn, args) => client().rpc(fn, args) });
 }
