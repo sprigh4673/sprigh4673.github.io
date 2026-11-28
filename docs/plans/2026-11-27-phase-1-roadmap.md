@@ -14,7 +14,7 @@ Phase 1 has 6 parts. Each part has its own plan. Each plan gives working, tested
 | 3 | Map data | Build script for `static/map/world.json`, territory mapping, dots for small countries. | 5 (items 3 to 5), 8.2 (items 1 to 5), 12.2 (item 2), 12.3 (item 3) | Plan 1 |
 | 4 | Game UI | All screens, map with zoom, pick slots, reveal, results, share text, countdown, errors, Field Sketchbook look. | 3, 8.1, 8.2 (item 6), 8.3, 9, 10, 11, 12.2 (items 3 to 5) | Plans 1, 2 and 3 |
 | 5 | Content | Approximately 60 draft questions. You review them. Schedule for 14 days. | 6, 7 | Plan 1. Your review. |
-| 6 | Publishing | GitHub organization and repo, Supabase project, GitHub Actions, GitHub Pages, first upload, manual check. | 12.4, 13, 14 | All plans. Your actions in spec section 14. |
+| 6 | Publishing | GitHub organization and repo, Supabase project, GitHub Actions, GitHub Pages, first upload, manual check. Launched on 2026-11-28. | 12.4, 13, 14 | All plans. Your actions in spec section 14. |
 
 ## Order
 
