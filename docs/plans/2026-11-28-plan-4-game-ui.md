@@ -3555,10 +3555,10 @@ Expected: `git status --short` shows nothing.
 
 Each task got a spec review and a quality review. These changes differ from the tasks above:
 
-1. Task 8: the box centre was outside the land for 13 countries (for example Norway, Chile and Vietnam). `pinPoints` now keeps the box centre only when it is inside the largest part. Otherwise it takes the grid point that is farthest inside the part. A test checks every country on the real map (commit f56624c).
+1. Task 8: the box centre was outside the land for 13 countries (for example Norway, Chile and Vietnam). `pinPoints` now keeps the box centre only when it is inside the largest part. Otherwise it takes the grid point that is farthest inside the part. A test checks every country on the real map (commit ea27c1c).
 2. Task 8: `map.test.ts` imports `static/map/world.json`, because the project has no Node types for `node:fs`.
-3. Task 10: `signedIn()` kept the first sign-in for the life of the page, so a lost session never came back. Now only a sign-in in progress is shared (commit 30c749e, with a unit test that uses a fake client).
+3. Task 10: `signedIn()` kept the first sign-in for the life of the page, so a lost session never came back. Now only a sign-in in progress is shared (commit 6db31af, with a unit test that uses a fake client).
 4. Task 12: `tsconfig.json` maps `#lib/*` to `./src/lib/*`, because `svelte-check` did not find `#lib` imports with no file extension.
 5. Tasks 14 and 15: each countdown is in a `{#key}` block, so a reload at 00:00 UTC that finds no puzzle starts a new countdown. `run()` on the play page does nothing while a step is busy.
-6. Task 14: focus moves to the heading of each new question and reveal. The reveal score has a screen-reader text with the final value, and it starts at the final value when the player prefers reduced motion. A `{#key}` block on the date and the question number gives each question a new map and search box (commit 13bebf8).
+6. Task 14: focus moves to the heading of each new question and reveal. The reveal score has a screen-reader text with the final value, and it starts at the final value when the player prefers reduced motion. A `{#key}` block on the date and the question number gives each question a new map and search box (commit 0a666b3).
 7. Final review: the Supabase client no longer reads a session from the page URL, so a crafted link cannot replace a player's session. The Privacy page names the IP address and the browser name that Supabase Auth keeps for each sign-in. The reveal outline shows at once when the player prefers reduced motion.

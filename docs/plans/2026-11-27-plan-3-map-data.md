@@ -1020,4 +1020,4 @@ The code review during execution changed some files after the task text above. T
 
 | Commit | Change |
 |---|---|
-| `0e13eeb` | `drawMap` removes each path part that has fewer than 3 different points, because it has no area. It also removes a shape that then has no path and no dot. 13 very small territories are no longer on the map, and 7 very small countries have only a dot. The map is 421 KB, 144 KB after gzip, with 226 shapes. New tests: path parts with no area, and the Chagos Archipelago and Siachen Glacier rows. The test total is 63. |
+| `1704373` | `drawMap` removes each path part that has fewer than 3 different points, because it has no area. It also removes a shape that then has no path and no dot. 13 very small territories are no longer on the map, and 7 very small countries have only a dot. The map is 421 KB, 144 KB after gzip, with 226 shapes. New tests: path parts with no area, and the Chagos Archipelago and Siachen Glacier rows. The test total is 63. |

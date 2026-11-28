@@ -1285,6 +1285,6 @@ The code reviews during execution changed some files after the task text above. 
 
 | Commit | Change |
 |---|---|
-| `1e64af1` | Task 2: the country test requires real alpha-3 codes and unique labels without accents. |
-| `3fcc56e` | Task 3: the search test also checks "korea" and "congo". |
-| `24a5770` | Task 4: `load.js` names a file with bad JSON and requires each question file to be a list. `validate.js` rejects `answers` that is not a list, prints `(no id)` for a missing id, and says "source must be an http or https link". New tests: missing prompt, bad source, text difficulty, non-list answers, and 2 tests in `load.test.js`. |
+| `f6109ec` | Task 2: the country test requires real alpha-3 codes and unique labels without accents. |
+| `05032de` | Task 3: the search test also checks "korea" and "congo". |
+| `860a875` | Task 4: `load.js` names a file with bad JSON and requires each question file to be a list. `validate.js` rejects `answers` that is not a list, prints `(no id)` for a missing id, and says "source must be an http or https link". New tests: missing prompt, bad source, text difficulty, non-list answers, and 2 tests in `load.test.js`. |
