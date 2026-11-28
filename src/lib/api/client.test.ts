@@ -1,23 +1,30 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { GameApi } from './types';
 
-const fake = vi.hoisted(() => ({ session: null as object | null, signIns: 0 }));
+const fake = vi.hoisted(() => ({
+	session: null as object | null,
+	signIns: 0,
+	options: undefined as { auth?: { detectSessionInUrl?: boolean } } | undefined
+}));
 
 vi.mock('@supabase/supabase-js', () => ({
-	createClient: () => ({
-		auth: {
-			getSession: async () => ({ data: { session: fake.session }, error: null }),
-			signInAnonymously: async () => {
-				fake.signIns++;
-				fake.session = { user: {} };
-				return { data: {}, error: null };
-			}
-		},
-		rpc: async () => ({
-			data: { finished: 0, currentStreak: 0, bestStreak: 0 },
-			error: null
-		})
-	})
+	createClient: (_url: string, _key: string, options: typeof fake.options) => {
+		fake.options = options;
+		return {
+			auth: {
+				getSession: async () => ({ data: { session: fake.session }, error: null }),
+				signInAnonymously: async () => {
+					fake.signIns++;
+					fake.session = { user: {} };
+					return { data: {}, error: null };
+				}
+			},
+			rpc: async () => ({
+				data: { finished: 0, currentStreak: 0, bestStreak: 0 },
+				error: null
+			})
+		};
+	}
 }));
 
 let api: GameApi;
@@ -41,5 +48,10 @@ describe('the sign-in of client.ts', () => {
 		fake.session = null;
 		await api.getMyStats();
 		expect(fake.signIns).toBe(2);
+	});
+
+	it('never reads a session from the page URL', async () => {
+		await api.getMyStats();
+		expect(fake.options?.auth?.detectSessionInUrl).toBe(false);
 	});
 });

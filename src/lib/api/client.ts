@@ -11,6 +11,8 @@ let session: Promise<void> | undefined;
 
 function client(): SupabaseClient {
 	supabase ??= createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+		// A link with tokens in its URL must not replace the player's session.
+		auth: { detectSessionInUrl: false },
 		global: {
 			fetch: (input, init) =>
 				fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(TIMEOUT_MS) })
