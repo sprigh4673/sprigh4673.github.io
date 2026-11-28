@@ -309,7 +309,7 @@ All functions are `SECURITY DEFINER` with `search_path = pg_catalog, pg_temp`. T
 
 ## 11. Privacy
 
-1. Phase 1 stores an anonymous player ID, the plays and their times. It stores no names and no email addresses.
+1. Phase 1 stores an anonymous player ID, the plays and their times. Supabase Auth also keeps the IP address and the browser name of each sign-in with the player ID. Phase 1 stores no names and no email addresses.
 2. Supabase and GitHub Pages keep standard server logs, which include IP addresses.
 3. The site uses local storage only for the Supabase session.
 4. The site loads no fonts, scripts or trackers from other companies.

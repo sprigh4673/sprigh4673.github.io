@@ -8,6 +8,7 @@
 	<ul>
 		<li>An anonymous player ID. Your browser gets it on your first visit.</li>
 		<li>Your picks and your score for each question, and the time of each play.</li>
+		<li>The IP address and the browser name of each sign-in. Supabase keeps them with your player ID.</li>
 	</ul>
 
 	<h2>Service providers</h2>
