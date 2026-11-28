@@ -1,0 +1,36 @@
+import { describe, it, expect } from 'vitest';
+import { formatCountdown, formatDate, msToNextPuzzle } from './time';
+
+const HOUR = 3_600_000;
+
+describe('msToNextPuzzle', () => {
+	it('counts to the next 00:00 UTC', () => {
+		expect(msToNextPuzzle(new Date('2026-11-28T23:59:59.000Z'))).toBe(1000);
+		expect(msToNextPuzzle(new Date('2026-11-28T12:00:00.000Z'))).toBe(12 * HOUR);
+		expect(msToNextPuzzle(new Date('2026-11-28T00:00:00.000Z'))).toBe(24 * HOUR);
+	});
+
+	it('uses UTC, not the local time zone', () => {
+		// 23:30 at UTC−5 is 04:30 UTC on the next day.
+		expect(msToNextPuzzle(new Date('2026-11-28T23:30:00.000-05:00'))).toBe(19.5 * HOUR);
+	});
+});
+
+describe('formatCountdown', () => {
+	it('gives hours, minutes and seconds, rounded up to the next second', () => {
+		expect([0, 1, 1000, 3_723_400, 24 * HOUR].map(formatCountdown)).toEqual([
+			'00:00:00',
+			'00:00:01',
+			'00:00:01',
+			'01:02:04',
+			'24:00:00'
+		]);
+	});
+});
+
+describe('formatDate', () => {
+	it('gives the day, the month name and the year', () => {
+		expect(formatDate('2026-11-28')).toBe('28 November 2026');
+		expect(formatDate('2027-01-01')).toBe('1 January 2027');
+	});
+});
