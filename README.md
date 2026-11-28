@@ -17,8 +17,17 @@ Play at <https://wunderlost-game.github.io/>.
 | `npx supabase db start` | Starts the local database in Docker. The first start downloads the images. |
 | `npx supabase db reset` | Makes the local database empty and applies the migrations again. |
 | `npm run test:db` | Runs the database tests. Needs the local database. |
+| `npx supabase start` | Starts the full local Supabase stack (database, sign-in and API) for the game. |
+| `npm run test:api` | Runs the game API tests against the local stack. Needs `npx supabase start`, the local content and `.env`. |
 | `npm run content:upload` | Writes the content to the database in `DATABASE_URL`. See `.env.example`. |
 | `npm run map:build` | Makes `static/map/world.json` from the Natural Earth data. Run it after a change to `scripts/map/`. |
+
+## Play locally
+
+1. Start the local stack: `npx supabase start`.
+2. Write the content to the local database: `DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npm run content:upload`.
+3. Run `npx supabase status -o env`. Put `API_URL` and `PUBLISHABLE_KEY` in `.env` as `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY`. See `.env.example`. `npm test`, `npm run build` and `npm run dev` need these 2 values.
+4. Start the site: `npm run dev`.
 
 ## Documents
 

@@ -77,6 +77,14 @@ These notes come from the reviews of Plan 1.
 5. Make sure that the exposed schemas of the live project are only `public` and `graphql_public`, as in `supabase/config.jsonc`.
 6. Keep the PostgREST setting `db-tx-end` at its default (`commit`). Otherwise a player can ask for a rollback and see the answers without a saved play.
 7. Plan 5 made a schedule from its own date. On launch day, reset `content/schedule.json` to `[]` and make the schedule again (item 3).
+8. `npm test`, `npm run build` and `npm run dev` need `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Plan 4, decision 4). SvelteKit stops at the start when one is not set. Set both as repository variables, and give them to every workflow step that runs Vite or Vitest.
+9. `npm run test:api` needs the full local stack (`npx supabase start`) and the countries in the local database. In GitHub Actions, run it after `supabase start` and a local content upload, or leave it out of the workflow.
+10. After the first playtest, tune the map height on phones (`min-height` in `src/lib/ui/WorldMap.svelte`), the dot sizes (`DOT_PX`, `TAP_PX`) and the search rank (roadmap note 3 for Plan 4).
+11. The controller's browser check of Plan 4 found these points for the first playtest on real phones:
+    - At 1× on a 375 px screen, the dots of Qatar and Bahrain overlap, and Serbia (4 px wide) is under the dot of Kosovo. The player must zoom in. Tune `DOT_PX` and `TAP_PX` in `src/lib/ui/WorldMap.svelte`.
+    - d3-zoom has no tap-or-drag limit for touch. Check on an iPhone that a short drag does not also pick a country.
+    - A finger on the map pans the map and does not scroll the page (`touch-action: none`). The mouse wheel over the map zooms and does not scroll the page. Check that this is acceptable on the reveal screen, which is longer than a phone screen.
+    - A tap on a 5th country does nothing and shows no message. The label under the map keeps the last tapped country after its pick is removed.
 
 ## Notes for Phase 2
 
