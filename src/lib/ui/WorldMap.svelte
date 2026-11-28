@@ -275,7 +275,7 @@
 		fill: none;
 		stroke: var(--ink);
 		stroke-dasharray: 1;
-		stroke-dashoffset: 1;
+		stroke-dashoffset: 0;
 		animation: draw 1.4s ease-out forwards;
 		pointer-events: none;
 	}
@@ -318,8 +318,8 @@
 	}
 
 	@keyframes draw {
-		to {
-			stroke-dashoffset: 0;
+		from {
+			stroke-dashoffset: 1;
 		}
 	}
 
