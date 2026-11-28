@@ -29,6 +29,19 @@ Play at <https://wunderlost-game.github.io/>.
 3. Run `npx supabase status -o env`. Put `API_URL` and `PUBLISHABLE_KEY` in `.env` as `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY`. See `.env.example`. `npm test`, `npm run build` and `npm run dev` need these 2 values.
 4. Start the site: `npm run dev`.
 
+## Publish
+
+Each push to `main` starts `.github/workflows/publish.yml`. The workflow runs all the checks. Then it publishes the site to GitHub Pages. The workflow reads `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the repository variables.
+
+The workflow does not change the live database. Before you push a change that needs a new migration or new content, do these steps:
+
+1. Make sure that `DATABASE_URL` in `.env` is the session pooler connection string of the live project. See `.env.example`.
+2. Look at the migrations that are not in the live database yet: `npx supabase db push --dry-run --db-url "$(grep '^DATABASE_URL=' .env | cut -d= -f2-)"`.
+3. Apply them: run the same command without `--dry-run`.
+4. Write the content: `npm run content:upload`. It reads `DATABASE_URL` from `.env`.
+
+Never run the tests against the live project.
+
 ## Documents
 
 - Design: `docs/specs/`
